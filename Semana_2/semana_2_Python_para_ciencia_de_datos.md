@@ -8,14 +8,14 @@
 
 ## Resultados de aprendizaje de la sesión
 
-- Relaciona el lenguaje de programación Python mediante librerías para inteligencia artificial (RA1 del curso).
-- **Interpretación operativa de esta sesión:** aplica la librería **pandas** para cargar, explorar y limpiar un dataset real con estructura tabular, documentando cada transformación realizada.
+- Relaciona el lenguaje de programación Python con las librerías (cajas de herramientas ya hechas) que se usan en inteligencia artificial (RA1 del curso).
+- **Qué haremos en esta sesión:** usar la librería **pandas** para cargar, explorar y limpiar un dataset real (una tabla de datos), y dejar anotado cada cambio que hagas.
 
 ---
 
 ## 0. Puente con la Semana 1
 
-En la Semana 1 trabajamos con tipos de datos simples (`int`, `float`, `str`, `bool`) y estructuras de control. Antes de entrar en pandas, conviene recordar brevemente las estructuras de datos nativas de Python que sirven de base para todo lo que viene:
+En la Semana 1 usamos tipos de datos simples (`int`: número entero, `float`: número con decimales, `str`: texto, `bool`: verdadero o falso) y estructuras de control (las que deciden qué se hace y cuántas veces). Antes de empezar con pandas, recordemos las estructuras de Python que guardan varios datos juntos, porque todo lo que viene se apoya en ellas. "Mutable" quiere decir que se puede cambiar después de crearla:
 
 | Estructura | Mutable | Ejemplo | Uso típico |
 |---|---|---|---|
@@ -24,22 +24,22 @@ En la Semana 1 trabajamos con tipos de datos simples (`int`, `float`, `str`, `bo
 | `dict` | Sí | `{"nombre": "Ana"}` | Pares clave-valor |
 | `set` | Sí | `{1, 2, 3}` | Colección sin duplicados ni orden |
 
-Pandas construye sus dos estructuras principales (`Series` y `DataFrame`) por encima de estas ideas y de los arrays de NumPy: una `Series` es, conceptualmente, una lista de valores del mismo tipo con una etiqueta (índice) para cada uno; un `DataFrame` es una colección de `Series` que comparten el mismo índice, organizadas en columnas — como una hoja de cálculo o una tabla de base de datos.
+Pandas arma sus dos estructuras principales (`Series` y `DataFrame`) sobre estas ideas y sobre los arrays de NumPy (listas de números pensadas para hacer cuentas rápido). Una `Series` es como una lista de valores del mismo tipo, donde cada valor lleva una etiqueta (el índice), igual que una lista de compras con cada ítem numerado. Un `DataFrame` es un grupo de `Series` que comparten el mismo índice y se ponen una al lado de otra como columnas. Es parecido a una hoja de cálculo o a una tabla de una base de datos.
 
 ---
 
 ## 1. ¿Por qué pandas y no solo NumPy?
 
-NumPy (visto conceptualmente en la Semana 1 y en profundidad en la Semana 4) trabaja muy bien con **matrices homogéneas**: todos los elementos del mismo tipo. Pero los datos reales rara vez son así — una tabla de estudiantes tiene columnas de texto (nombre), números enteros (edad), decimales (nota) y categorías (programa) al mismo tiempo.
+NumPy (lo vimos de forma general en la Semana 1 y lo veremos a fondo en la Semana 4) trabaja muy bien con **matrices homogéneas**: tablas de números donde todos los elementos son del mismo tipo. Pero los datos reales casi nunca son así. Una tabla de estudiantes tiene a la vez columnas de texto (nombre), números enteros (edad), decimales (nota) y categorías (programa).
 
-**Pandas** es la librería estándar de Python para el tratamiento de datos tabulares. Fue creada por Wes McKinney y su primera versión se publicó en 2008; está construida sobre NumPy, por lo que hereda su rendimiento, y añade:
+**Pandas** es la librería más usada en Python para trabajar con datos en forma de tabla. La creó Wes McKinney y su primera versión salió en 2008. Está construida sobre NumPy, así que es igual de rápida, y además agrega:
 
-- Dos estructuras de datos especializadas: `Series` (unidimensional) y `DataFrame` (tabular).
-- Funciones para leer y escribir datos desde archivos CSV, Excel, JSON o bases de datos.
-- Herramientas para filtrar, ordenar, agrupar y combinar datos sin necesidad de escribir bucles manuales.
-- Funciones específicas para tratar valores faltantes (*missing values*).
+- Dos estructuras de datos especiales: `Series` (una sola columna) y `DataFrame` (una tabla completa).
+- Funciones para leer y guardar datos desde archivos CSV (tablas en texto simple), Excel, JSON o bases de datos.
+- Herramientas para filtrar, ordenar, agrupar y combinar datos sin escribir bucles (repeticiones) a mano.
+- Funciones para tratar los valores faltantes (*missing values*), es decir, las casillas vacías de la tabla.
 
-Convención de importación (usada en el 100% de los notebooks que verán sobre pandas):
+Costumbre al importar (la verás en todos los notebooks de pandas):
 
 ```python
 import pandas as pd
@@ -52,17 +52,17 @@ import numpy as np
 
 ### 2.1 Series
 
-Una `Series` es un arreglo unidimensional con una etiqueta (índice) para cada valor.
+Una `Series` es una fila de valores (un arreglo unidimensional, o sea, una sola línea de datos) donde cada valor lleva una etiqueta (el índice), como la lista de notas de un curso con el nombre de cada alumno al lado.
 
 ```python
 notas = pd.Series([4.5, 3.8, 2.9, 5.0], index=["Ana", "Luis", "Marta", "Iván"])
 ```
 
-Si no se especifica `index`, pandas asigna automáticamente posiciones numéricas (0, 1, 2, ...).
+Si no escribes `index`, pandas pone solo los números de posición (0, 1, 2, ...).
 
 ### 2.2 DataFrame
 
-Un `DataFrame` es una tabla: varias `Series` (columnas) que comparten el mismo índice (filas).
+Un `DataFrame` es una tabla: varias `Series` (las columnas) que comparten el mismo índice (las filas).
 
 ```python
 estudiantes = pd.DataFrame({
@@ -72,41 +72,41 @@ estudiantes = pd.DataFrame({
 })
 ```
 
-**Idea clave:** en una matriz de NumPy todos los elementos deben ser del mismo tipo. En un DataFrame, cada **columna** puede tener su propio tipo de dato, pero dentro de una misma columna todos los valores deben ser del mismo tipo.
+**Idea clave:** en una matriz de NumPy todos los elementos deben ser del mismo tipo. En un DataFrame, cada **columna** puede tener su propio tipo de dato (una de texto, otra de números), pero dentro de una misma columna todos los valores deben ser del mismo tipo.
 
 ---
 
 ## 3. Cargar datos reales: `read_csv`
 
-En la práctica casi nunca se escriben los datos a mano: se cargan desde un archivo. La función más usada es `pd.read_csv()`.
+En la vida real casi nunca escribimos los datos a mano: los traemos desde un archivo. La función más usada para esto es `pd.read_csv()`, que lee un archivo CSV (una tabla guardada como texto, con los valores separados por comas) y lo convierte en un DataFrame.
 
 ```python
 df = pd.read_csv("datos/estudiantes.csv")
 ```
 
-Parámetros que conviene conocer desde ya:
+Parámetros (ajustes extra que le das a la función) que conviene conocer desde ya:
 
 | Parámetro | Para qué sirve |
 |---|---|
-| `sep` | Indica el separador de columnas si no es una coma (p. ej. `sep=";"`) |
-| `header` | Indica qué fila contiene los nombres de columna (`header=None` si el archivo no tiene cabecera) |
-| `names` | Permite asignar nombres de columna manualmente |
+| `sep` | Dice con qué símbolo están separadas las columnas si no es una coma (por ejemplo `sep=";"`) |
+| `header` | Dice en qué fila están los nombres de las columnas (`header=None` si el archivo no los trae) |
+| `names` | Te deja poner los nombres de las columnas tú mismo |
 
-Pandas también puede leer Excel (`read_excel`), JSON (`read_json`) y conectarse directamente a bases de datos — no las usaremos hoy, pero conviene que sepan que existen para cuando trabajen con datos institucionales reales.
+Pandas también puede leer Excel (`read_excel`), JSON (`read_json`) y conectarse directamente a bases de datos. Hoy no los usaremos, pero es bueno saber que existen para cuando trabajes con datos reales de una institución.
 
-Para guardar un DataFrame de vuelta a disco:
+Para guardar un DataFrame de vuelta en el disco:
 
 ```python
 df.to_csv("datos/estudiantes_limpio.csv", index=False)
 ```
 
-`index=False` evita que pandas guarde la columna de índice numérico como si fuera un dato más — un detalle pequeño pero que ensucia el archivo de salida si se olvida.
+`index=False` evita que pandas guarde la columna de números de fila (el índice) como si fuera un dato más. Es un detalle pequeño, pero si se olvida, el archivo guardado queda con una columna que sobra.
 
 ---
 
 ## 4. Explorar un DataFrame antes de tocarlo
 
-Antes de limpiar o transformar cualquier dato, hay que **entender qué se tiene**. Estas son las funciones de exploración que se usan en prácticamente cualquier notebook de ciencia de datos:
+Antes de limpiar o cambiar cualquier dato, hay que **entender qué tenemos**, como mirar una caja por dentro antes de ordenarla. Estas son las funciones para mirar que se usan en casi cualquier notebook de ciencia de datos:
 
 ```python
 df.head()        # primeras 5 filas
@@ -117,11 +117,13 @@ df.info()        # tipo de dato de cada columna y conteo de valores no nulos
 df.describe()    # estadísticas básicas de las columnas numéricas (media, desviación, cuartiles, min, max)
 ```
 
-`df.describe()` solo opera sobre columnas numéricas por defecto — si su dataset es mayormente texto, no verán mucho ahí todavía (eso lo resolveremos con `value_counts()` más abajo).
+`df.describe()` por defecto solo mira las columnas con números. Si tu dataset es sobre todo texto, no verás mucho ahí por ahora (eso lo resolveremos con `value_counts()` más abajo).
 
 ---
 
 ## 5. Selección e indexación
+
+Seleccionar es sacar de la tabla solo la parte que te interesa, como subrayar una columna o una fila de una hoja.
 
 ### 5.1 Seleccionar una columna
 
@@ -132,8 +134,8 @@ df[["nombre", "nota_final"]]   # devuelve un DataFrame con varias columnas
 
 ### 5.2 `loc` e `iloc`
 
-- **`loc`**: selecciona por **etiqueta** (nombre de fila/columna).
-- **`iloc`**: selecciona por **posición** numérica (igual que en una lista de Python).
+- **`loc`**: elige por **etiqueta**, es decir, por el nombre de la fila o la columna (como buscar a alguien por su nombre).
+- **`iloc`**: elige por **posición** numérica (como decir "el tercero de la fila"), igual que en una lista de Python.
 
 ```python
 df.loc[0, "nombre"]        # valor en la fila con etiqueta 0, columna "nombre"
@@ -143,20 +145,20 @@ df.loc[0:2, ["nombre", "nota_final"]]   # varias filas y columnas por etiqueta
 
 ### 5.3 Filtrado booleano (la herramienta más usada en la práctica)
 
-En vez de indicar posiciones, se puede indicar una **condición lógica**: pandas selecciona las filas donde la condición es verdadera.
+En vez de decir posiciones, puedes decir una **condición** (una pregunta de sí o no, como "¿la nota es mayor o igual a 3?"). Pandas se queda con las filas donde la respuesta es sí.
 
 ```python
 df[df["nota_final"] >= 3.0]                 # solo estudiantes que aprobaron
 df[(df["nota_final"] >= 3.0) & (df["programa"] == "Ing. Software")]  # condición compuesta
 ```
 
-Con múltiples condiciones se usa `&` (y) y `|` (o) — no las palabras `and`/`or` de Python puro, que no funcionan elemento a elemento sobre una Series.
+Cuando hay varias condiciones se usa `&` (y) y `|` (o). No sirven las palabras `and`/`or` de Python puro, porque no saben comparar uno por uno los elementos de una Series.
 
 ---
 
 ## 6. Valores nulos (missing values)
 
-Un dato faltante en pandas se representa como `NaN` (*Not a Number*). Antes de calcular cualquier estadística o entrenar cualquier modelo, hay que decidir qué hacer con ellos.
+Un dato que falta en pandas se escribe como `NaN` (*Not a Number*, "no es un número"). Es como una casilla vacía en una tabla. Antes de hacer cuentas o entrenar un modelo, hay que decidir qué hacer con esas casillas vacías.
 
 ### 6.1 Detectarlos
 
@@ -173,7 +175,7 @@ df.dropna(axis=1)                # elimina columnas con al menos un NaN
 df.dropna(thresh=3)               # conserva filas con al menos 3 valores no nulos
 ```
 
-### 6.3 Imputarlos (rellenarlos)
+### 6.3 Imputarlos (rellenarlos con un valor razonable)
 
 ```python
 df.fillna(0)                                   # rellena todos los NaN con un valor fijo
@@ -181,26 +183,26 @@ df["nota_final"].fillna(df["nota_final"].mean())  # rellena con la media de la c
 df.fillna(method="ffill")                       # propaga el último valor válido hacia adelante
 ```
 
-**Advertencia pedagógica (importante):** rellenar con la media solo tiene sentido en columnas numéricas. Si se intenta calcular la media de una columna de texto, pandas no sabrá qué hacer — la limpieza de datos casi siempre requiere tratar cada columna según su tipo, no aplicar una única regla a todo el DataFrame.
+**Ojo (es importante):** rellenar con la media (el promedio) solo tiene sentido en columnas de números. Si intentas sacar el promedio de una columna de texto, pandas no sabrá qué hacer, igual que tú no puedes promediar colores. Al limpiar datos, casi siempre hay que tratar cada columna según su tipo, y no aplicar una sola regla a toda la tabla.
 
 ---
 
 ## 7. Conocer las categorías: `value_counts`
 
-Para columnas de texto o categóricas, la función más usada para "entender qué hay ahí" es `value_counts()`:
+Una columna categórica es una que guarda grupos o etiquetas (como el programa o el género) en vez de números. Para ver qué hay en una columna de texto o categórica, la función más usada es `value_counts()`:
 
 ```python
 df["programa"].unique()          # lista de valores distintos, sin repetir
 df["programa"].value_counts()     # cuántas veces aparece cada valor distinto
 ```
 
-Esto es, en la práctica, la forma más rápida de detectar errores de captura (por ejemplo, "Ing. Software" y "ing software" contados como categorías distintas).
+Es la forma más rápida de encontrar errores al escribir los datos. Por ejemplo, "Ing. Software" y "ing software" se cuentan como dos grupos distintos aunque sean lo mismo.
 
 ---
 
 ## 8. Aplicar funciones propias: `apply`
 
-Cuando ninguna función de pandas hace exactamente lo que se necesita, se puede aplicar una función propia a cada elemento de una columna:
+Cuando ninguna función de pandas hace justo lo que necesitas, puedes escribir tu propia función y pedirle a pandas que la use con cada elemento de una columna:
 
 ```python
 def aprobo(nota):
@@ -209,13 +211,13 @@ def aprobo(nota):
 df["estado"] = df["nota_final"].apply(aprobo)
 ```
 
-`apply` ejecuta la función sobre cada valor de la Series (o cada fila/columna de un DataFrame) y devuelve el resultado como una nueva Series — que aquí guardamos como una columna nueva.
+`apply` usa la función con cada valor de la Series (o con cada fila o columna de un DataFrame) y devuelve los resultados como una Series nueva. Aquí la guardamos como una columna nueva.
 
 ---
 
 ## 9. Cierre y anticipo (no se cubre en profundidad hoy)
 
-Combinar tablas distintas con `merge()` (equivalente a un `JOIN` de SQL) y resumir datos por categoría con `groupby()`. Se mencionan aquí solo para que el vocabulario no sea nuevo cuando se retomen con más profundidad:
+Dos ideas más, que solo mencionamos hoy para que no te suenen raras cuando las veamos a fondo: unir tablas distintas con `merge()` (como pegar dos listas por una columna que tienen en común; en SQL se llama `JOIN`) y resumir los datos por grupos con `groupby()` (como sacar el promedio de cada salón por separado):
 
 ```python
 # Adelanto — se retoma con ejemplos completos en la Semana 3
@@ -235,7 +237,7 @@ df = pd.read_csv("StudentsPerformance.csv")
 
 1 000 filas × 8 columnas: tres notas numéricas de 0 a 100 (`math score`, `reading score`, `writing score`) y cinco categóricas (`gender`, `race/ethnicity`, `parental level of education`, `lunch`, `test preparation course`). Verificado: 0 nulos y 0 duplicados.
 
-El estudiante que prefiera usar un dataset propio puede hacerlo, siempre que cumpla el mínimo de 5 columnas y 30 filas.
+Si prefieres usar un dataset propio, puedes hacerlo, siempre que tenga mínimo 5 columnas y 30 filas.
 
 Notebook individual en Google Colab que:
 1. Cargue el dataset (el sugerido u otro real elegido por el estudiante, con al menos 5 columnas y 30 filas).

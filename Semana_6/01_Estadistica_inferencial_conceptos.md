@@ -8,7 +8,7 @@ Esta hoja te explica, con ejemplos sencillos, las ideas que necesitas para resol
 
 Imagina que cuentas cuántos dulces tiene cada compañero de tu salón, y sacas el promedio. Eso es solo **contar y resumir lo que ya viste**: eso es la **estadística descriptiva**.
 
-Ahora imagina que, con esos datos de tu salón, quieres adivinar cuántos dulces tienen en promedio **todos los niños del país**, aunque no los hayas contado a todos. Eso es **adivinar con evidencia**, y así funciona la **estadística inferencial**: usar un grupo pequeño (lo que sí mediste) para sacar una conclusión sobre un grupo mucho más grande (lo que no mediste).
+Ahora imagina que, con esos datos de tu salón, quieres adivinar cuántos dulces tienen en promedio **todos los niños del país**, aunque no los hayas contado a todos. Eso es **adivinar con evidencia**, y así funciona la **estadística inferencial**: mirar un grupo pequeño (lo que sí mediste) para sacar una conclusión sobre un grupo mucho más grande (lo que no mediste). Es como probar una cucharada de sopa para saber si toda la olla está salada.
 
 En nuestra actividad: contamos las notas de 1000 estudiantes (descriptiva) para tratar de entender qué pasa con **todos** los estudiantes que presentan ese examen (inferencial).
 
@@ -37,16 +37,16 @@ a) **Descriptiva**: es solo un cálculo directo sobre los datos que ya tenemos, 
 b) **Inferencial**: generaliza la conclusión más allá de los 1000 estudiantes de la muestra, hacia toda la
 población de estudiantes que presentan el examen.
 
-c) Porque la diferencia que vemos en la muestra (69.70 vs. 64.08) podría deberse simplemente al azar de qué
-1000 estudiantes en particular terminaron en nuestros datos, y no a un efecto real del curso. Para dar el
-salto de manera responsable hace falta una prueba de hipótesis que calcule qué tan probable es ver esa
-diferencia si el curso, en realidad, no tuviera ningún efecto.
+c) Porque la diferencia que vemos en la muestra (69.70 vs. 64.08) podría ser solo suerte: depende de cuáles
+1000 estudiantes quedaron en nuestros datos, y no de un efecto real del curso. Para dar el salto con
+cuidado hace falta una prueba de hipótesis, que calcula qué tan probable sería ver esa diferencia si el
+curso, en realidad, no sirviera para nada.
 
 </details>
 
 ## 2. Población y muestra
 
-- **Población** = TODOS los estudiantes que existen y presentan este examen en el mundo. Es imposible preguntarles a todos.
+- **Población** = TODOS los estudiantes que presentan este examen en el mundo. Es imposible preguntarles a todos.
 - **Muestra** = el grupito que sí alcanzamos a medir: los 1000 estudiantes del archivo.
 
 Es como si quisieras saber qué película le gusta más a todo tu colegio, pero solo puedes preguntarle a un salón. Ese salón es tu muestra; el colegio completo es tu población.
@@ -69,10 +69,10 @@ el archivo.
 
 b) **Muestra**: los 1000 estudiantes de `StudentsPerformance.csv`.
 
-c) Con una muestra pequeña dentro de un grupo, cada estudiante individual "pesa" mucho más en el promedio: un
-solo estudiante con una nota muy alta o muy baja puede mover bastante el resultado. Con 226 estudiantes, un
-caso atípico se diluye mucho más y el promedio calculado tiende a estar más cerca del verdadero promedio de
-la población.
+c) En un grupo pequeño, cada estudiante "pesa" mucho en el promedio: uno solo con una nota muy alta o muy
+baja puede mover bastante el resultado. Con 226 estudiantes, ese caso raro se pierde entre los demás y el
+promedio queda más cerca del promedio verdadero de la población. Es como una gota de tinta: en un vaso
+chico cambia mucho el color; en una piscina casi no se nota.
 
 </details>
 
@@ -80,18 +80,18 @@ la población.
 
 > SE = s / √n
 >
-> - SE (*error estándar*) = qué tan lejos esperamos, en promedio, que esté el promedio de nuestra muestra
->   del promedio real de la población
-> - s = desviación estándar de la muestra (qué tan "revueltos" están los datos)
+> - SE (*error estándar*) = qué tanto nos podemos equivocar, en promedio, al usar el promedio de nuestra
+>   muestra en lugar del promedio real de la población
+> - s = desviación estándar de la muestra (qué tan "revueltos" o separados están los datos)
 > - n = tamaño de la muestra
 >
-> Fíjate que n está dividiendo dentro de una raíz: mientras más grande el grupo, más chico se vuelve SE — es
+> Fíjate que n está dividiendo (dentro de una raíz): mientras más grande el grupo, más chico se vuelve SE, es
 > decir, más confiable es el promedio. Por eso el grupo de 226 estudiantes (`some college`) da un promedio
 > más confiable que el de solo 59 (`master's degree`).
 
 ## 3. Variables: la que "causa" y la que "se mide"
 
-En nuestros datos hay cosas que se miden (los puntajes) y cosas que podrían explicar por qué el puntaje sube o baja (por ejemplo, si el estudiante tomó o no un curso de preparación).
+En nuestros datos hay cosas que se miden (los puntajes) y cosas que podrían explicar por qué el puntaje sube o baja (por ejemplo, si el estudiante tomó o no un curso de preparación). Una **variable** es simplemente algo que puede cambiar de un estudiante a otro.
 
 - **Variable dependiente**: la nota de matemáticas (`math score`). Es la que queremos explicar.
 - **Variable independiente**: si tomó el curso de preparación (`test preparation course`). Es la que podría estar influyendo.
@@ -106,8 +106,8 @@ Piénsalo como plantas: si riegas una planta y no riegas otra, "regar o no regar
 > - x̄, ȳ = el promedio de cada una de las dos variables
 >
 > No necesitas calcularla a mano: `df["reading score"].corr(df["writing score"])` la hace por ti. La idea es
-> simple: r cerca de 1 (o de -1) significa que las dos variables se mueven muy juntas; r cerca de 0 significa
-> que casi no hay relación entre ellas.
+> simple: r cerca de 1 (o de -1) significa que las dos variables se mueven muy juntas (como tu sombra y tu
+> cuerpo); r cerca de 0 significa que casi no hay relación entre ellas.
 
 **Ejercicio 3.** Para cada pregunta de investigación con el *dataset*, identifica la variable dependiente y
 la independiente:
@@ -121,8 +121,8 @@ c) ¿El género (`gender`) se relaciona con el puntaje de matemáticas (`math sc
 
 a) Dependiente: `writing score` (lo que se mide). Independiente: `lunch` (lo que podría influir).
 
-b) Aquí las dos son numéricas y se busca una **correlación**, no un efecto de una sobre otra: no hay una
-dependiente/independiente fija — cualquiera de las dos podría plantearse como "la que se mide".
+b) Aquí las dos son numéricas y se busca una **correlación** (ver si suben y bajan juntas), no un efecto de
+una sobre otra: no hay una dependiente/independiente fija; cualquiera de las dos podría ser "la que se mide".
 
 c) Dependiente: `math score`. Independiente: `gender`.
 
@@ -135,15 +135,15 @@ Una **hipótesis** es simplemente una idea que queremos comprobar con datos, ant
 - **H0 (hipótesis nula)**: "no pasa nada especial, todo es igual". Ejemplo: "el curso de preparación NO cambia la nota de matemáticas".
 - **H1 (hipótesis alternativa)**: "sí pasa algo, sí hay diferencia". Ejemplo: "el curso de preparación SÍ cambia la nota de matemáticas".
 
-Con los datos, buscamos evidencia para decidir cuál de las dos apuestas gana.
+Con los datos, buscamos evidencia para decidir cuál de las dos apuestas gana. Es como un juicio: se empieza suponiendo que el acusado es inocente (H0) y solo se cambia de idea si las pruebas son fuertes.
 
 **En notación formal**, para cuando compares dos promedios (como en el Ejercicio 4):
 
 > H0: μ₁ = μ₂
 > H1: μ₁ ≠ μ₂
 >
-> μ ("mu") representa el promedio de **toda la población** (no el de la muestra, que se escribe x̄) de cada
-> grupo. H0 dice que esos dos promedios poblacionales son iguales; H1 dice que son distintos.
+> μ ("mu") es el promedio de **toda la población** de cada grupo (el de la muestra se escribe x̄). H0 dice
+> que esos dos promedios de la población son iguales; H1 dice que son distintos.
 
 **Ejercicio 4.** Plantea H0 y H1 (en palabras, como una apuesta) para esta pregunta: *"¿el tipo de almuerzo
 (`lunch`: `standard` vs. `free/reduced`) se relaciona con el puntaje de escritura (`writing score`)?"*
@@ -164,7 +164,7 @@ hipótesis.)
 
 ## 5. El p-value: "¿qué tan sorprendido deberías estar?"
 
-El **p-value** es un número que te dice qué tan raro (o normal) sería el resultado que viste, **si en realidad H0 fuera cierta** (si de verdad no pasara nada especial).
+El **p-value** es un número entre 0 y 1 que te dice qué tan raro (o normal) sería el resultado que viste, **si en realidad H0 fuera cierta** (si de verdad no pasara nada especial). Es como sacar 10 caras seguidas al lanzar una moneda: sería tan raro que dudarías de que la moneda sea normal.
 
 - Si el p-value es **muy chiquito** (menos de 0.05), es como si dijeras: "¡qué casualidad tan rara! Esto casi no podría pasar por azar" → entonces **rechazamos H0** (creemos que sí hay diferencia real).
 - Si el p-value es **grande** (0.05 o más), es como decir: "esto podría pasar fácilmente por azar, no es tan raro" → entonces **no rechazamos H0** (no hay evidencia suficiente de diferencia).
@@ -175,9 +175,9 @@ El número 0.05 es como la regla del juego que usamos siempre: "si la probabilid
 
 > p = P(dato tan extremo o más extremo que el observado | H0 es verdadera)
 >
-> Se lee: "la probabilidad de los datos, suponiendo que H0 es cierta". Es una probabilidad *condicional*: no
-> es la probabilidad de que H0 sea verdadera, sino la probabilidad de los datos *si* H0 lo fuera — dos cosas
-> muy distintas.
+> Se lee: "la probabilidad de ver estos datos, suponiendo que H0 es cierta". Es una probabilidad
+> *condicional* (depende de una suposición): no es la probabilidad de que H0 sea verdadera, sino la
+> probabilidad de los datos *si* H0 lo fuera. Son dos cosas muy distintas.
 
 **Ejercicio 5.** Al comparar el puntaje de matemáticas entre estudiantes con curso de preparación y sin él,
 se obtiene un p-value de 0.00000008 (casi cero).
@@ -206,7 +206,7 @@ Imagina la alarma contra incendios de tu casa:
 - **Error tipo I** (falsa alarma): la alarma suena, pero no hay ningún incendio. Aquí sería: decir "sí hay diferencia" cuando en realidad NO la hay.
 - **Error tipo II** (no darte cuenta): hay un incendio de verdad, pero la alarma NO suena. Aquí sería: decir "no hay diferencia" cuando en realidad SÍ la hay.
 
-Nadie puede evitar los dos errores al 100% al mismo tiempo, pero mientras más datos tengamos (como nuestros 1000 estudiantes), menos probable es que nos equivoquemos sin darnos cuenta (error tipo II).
+Nadie puede evitar los dos errores del todo al mismo tiempo, pero mientras más datos tengamos (como nuestros 1000 estudiantes), menos probable es que se nos pase algo real sin darnos cuenta (error tipo II).
 
 **Las probabilidades detrás de cada error:**
 
@@ -214,8 +214,8 @@ Nadie puede evitar los dos errores al 100% al mismo tiempo, pero mientras más d
 > β = P(no rechazar H0 | H0 es falsa) → probabilidad de error tipo II
 > Poder estadístico = 1 − β → probabilidad de detectar un efecto real cuando sí existe
 >
-> Cuantos más datos tengas, más chico se vuelve β (y más grande el poder estadístico) — por eso, con 1000
-> estudiantes, es más difícil que un efecto real se nos escape sin darnos cuenta.
+> Cuantos más datos tengas, más chico se vuelve β (y más grande el poder estadístico). Por eso, con 1000
+> estudiantes, es más difícil que un efecto real se nos escape.
 
 **Ejercicio 6.** Imagina que, por pura casualidad en la muestra, concluimos que *"el curso de preparación SÍ
 mejora la nota"* cuando en realidad, en toda la población de estudiantes del mundo, el curso no tiene ningún
@@ -234,17 +234,18 @@ a) **Error tipo I** (falsa alarma: decimos que sí hay diferencia cuando en real
 
 b) **Error tipo II** (no darse cuenta: hay un efecto real, pero no lo detectamos).
 
-c) Con más datos, las pruebas estadísticas tienen más capacidad ("poder estadístico") para detectar un efecto
-real, incluso si es pequeño. Con una muestra muy chica, un efecto real puede pasar desapercibido simplemente
-porque no hay suficiente evidencia acumulada para distinguirlo del azar.
+c) Con más datos, las pruebas tienen más capacidad ("poder estadístico") para detectar un efecto real,
+incluso si es pequeño. Con una muestra muy chica, un efecto real puede pasar desapercibido porque no hay
+suficiente evidencia para distinguirlo de la simple suerte. Es como intentar saber si un dado está cargado
+tirándolo solo 5 veces: con tan pocas tiradas no se nota.
 
 </details>
 
 ## 7. ¿Los datos se comportan "normal"? (los supuestos)
 
-Antes de usar ciertas herramientas estadísticas, hay que revisar si los datos se comportan de una manera esperada, como si midieras la estatura de tus compañeros: la mayoría está en la mitad (ni muy bajitos ni muy altos), y pocos están en los extremos. Eso forma una especie de "campana". A esto le llamamos **normalidad**.
+Antes de usar ciertas herramientas estadísticas, hay que revisar si los datos se comportan de una manera esperada. Piensa en la estatura de tus compañeros: la mayoría está en la mitad (ni muy bajitos ni muy altos), y pocos están en los extremos. Eso dibuja una especie de "campana". A esto le llamamos **normalidad**.
 
-También revisamos si los grupos que comparamos tienen una variedad parecida (que unos no estén súper "revueltos" y otros súper "parejos"). A esto le llamamos **homogeneidad de varianzas**.
+También revisamos si los grupos que comparamos tienen una variedad parecida (que unos no estén muy "revueltos" y otros muy "parejos"). A esto le llamamos **homogeneidad de varianzas**.
 
 Estas revisiones son como probar el agua con el dedo antes de meterte a la piscina: te dicen qué herramienta (prueba estadística) es segura usar después.
 
@@ -253,9 +254,9 @@ Estas revisiones son como probar el agua con el dedo antes de meterte a la pisci
 > s² = Σ(xᵢ - x̄)² / (n - 1)      s = √s²
 >
 > s² es la **varianza** (qué tan "revueltos" están los datos); su raíz cuadrada, s, es la **desviación
-> estándar** — la misma que aparece en la fórmula del error estándar (Sección 2). Cuando decimos que dos
-> grupos tienen "una variabilidad parecida" (homogeneidad de varianzas), estamos comparando este número
-> entre los grupos.
+> estándar**, la misma que aparece en la fórmula del error estándar (Sección 2). Cuando decimos que dos
+> grupos tienen "una variabilidad parecida" (homogeneidad de varianzas), comparamos este número entre los
+> grupos.
 
 **Ejercicio 7.** Si separas las notas de matemáticas en dos grupos (con curso de preparación y sin curso) y
 calculas cuánto varían las notas dentro de cada uno, obtienes una variabilidad parecida en los dos grupos
@@ -270,9 +271,10 @@ b) ¿Por qué es importante revisar esto *antes* de comparar los promedios de lo
 a) **Homogeneidad de varianzas**: describe qué tan parecida es la "variedad" (dispersión) de las notas
 dentro de cada grupo, comparando un grupo con el otro.
 
-b) Porque algunas herramientas estadísticas (las "paramétricas", como la prueba t clásica) asumen que esa
-variedad es parecida entre los grupos para funcionar correctamente. Revisarlo antes evita usar una
-herramienta cuyos supuestos los propios datos no cumplen, lo que podría llevar a una conclusión equivocada.
+b) Porque algunas herramientas (las "paramétricas", como la prueba t clásica) suponen que esa variedad es
+parecida entre los grupos para funcionar bien. Es como leer las instrucciones antes de usar un aparato:
+revisarlo antes evita usar una herramienta cuyas condiciones los datos no cumplen, lo que podría llevar a
+una conclusión equivocada.
 
 </details>
 
@@ -292,7 +294,7 @@ No te preocupes por memorizar estos nombres: lo importante es la idea — hay un
 > ANOVA (3+ grupos):  F = MSB / MSW
 >
 > En los dos casos la idea es la misma: arriba va "qué tan separados están los grupos", abajo va "cuánta
-> variabilidad esperaríamos de todos modos, solo por azar". Un t o una F grandes (comparados con lo que el
+> variación esperaríamos de todos modos, solo por azar". Un t o una F grandes (comparados con lo que el
 > azar produciría) llevan a un p-value chiquito.
 
 **Ejercicio 8.** La columna `race/ethnicity` del *dataset* tiene 5 grupos (A a E), con tamaños entre 89 y

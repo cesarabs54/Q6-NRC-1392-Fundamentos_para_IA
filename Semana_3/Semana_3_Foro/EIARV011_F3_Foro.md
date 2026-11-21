@@ -2,11 +2,11 @@
 
 Bienvenido a la tercera semana del curso **Fundamentos para Inteligencia Artificial**.
 
-Un *framework* de IA facilita la creación rápida de aplicaciones de inteligencia artificial, como soluciones de aprendizaje automático, aprendizaje profundo, redes neuronales y procesamiento del lenguaje natural.
+Un *framework* de IA es como una caja de herramientas ya preparada: trae piezas listas para que construyas rápido aplicaciones de inteligencia artificial. Con ellas puedes armar soluciones de aprendizaje automático (que los computadores aprendan a partir de ejemplos), aprendizaje profundo, redes neuronales (modelos inspirados en el cerebro) y procesamiento del lenguaje natural (que el computador entienda el lenguaje humano).
 
-Un *framework* de aprendizaje automático es una herramienta, interfaz o biblioteca que permite desarrollar modelos con mayor facilidad, sin necesidad de comprender a fondo todos los algoritmos subyacentes.
+Un *framework* de aprendizaje automático es una herramienta, interfaz o biblioteca (un conjunto de código ya escrito) que te ayuda a crear modelos con más facilidad. Es parecido a usar una receta con ingredientes ya medidos: no necesitas entender a fondo todos los algoritmos (los pasos que sigue el computador) que hay por dentro.
 
-En esta semana identificarás distintos *frameworks*, sus características, ventajas, desventajas y principales usos. Esto te permitirá contar con un conjunto de herramientas para elegir la más adecuada según cada problema.
+Esta semana conocerás distintos *frameworks*: cómo son, qué ventajas y desventajas tienen y para qué se usan. Así tendrás varias herramientas y podrás elegir la que mejor sirva para cada problema, como escoger entre un martillo y un destornillador.
 
 ## Resultado de aprendizaje
 
@@ -14,11 +14,11 @@ En esta semana identificarás distintos *frameworks*, sus características, vent
 
 ## Actividad semana 3 — Foro de discusión
 
-La actividad busca evaluar tu aprendizaje hasta el momento y su calificación se suma a la evaluación final.
+Con esta actividad vemos cuánto has aprendido hasta ahora. Su nota se suma a la evaluación final.
 
 ### Foro de discusión: **Herramientas de Python**
 
-El estudiante responderá preguntas en el foro sobre herramientas de Python, con el objetivo de usar *frameworks* para inteligencia artificial. Esta actividad aporta al resultado de aprendizaje: **integrar librerías de Python a través de los principales *frameworks* para inteligencia artificial**.
+Responderás preguntas en el foro sobre herramientas de Python, para aprender a usar *frameworks* de inteligencia artificial. Esta actividad aporta al resultado de aprendizaje: **integrar librerías de Python a través de los principales *frameworks* para inteligencia artificial**.
 
 ## Pregunta orientadora
 
@@ -56,7 +56,7 @@ A partir de la información revisada en la semana y del contenido del [anexo](EI
 
 ## Rol del profesor
 
-El profesor acompañará y orientará la participación en el foro a través de los canales de comunicación del curso. También apoyará el análisis de los contenidos, la generación de discusiones significativas, la resolución de inquietudes y la retroalimentación final de acuerdo con la rúbrica de evaluación.
+El profesor te acompañará y te guiará en el foro por los canales de comunicación del curso. También te ayudará a entender los contenidos, a tener buenas conversaciones, a resolver tus dudas y te dará la retroalimentación final según la rúbrica de evaluación.
 
 ## Rúbrica. Foro de discusión
 

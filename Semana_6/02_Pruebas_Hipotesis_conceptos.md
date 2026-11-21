@@ -1,9 +1,9 @@
 # Semana 6 — Estadística Inferencial I: Prueba de Hipótesis
 
 Este documento retoma las ideas de [`01_Estadistica_inferencial_conceptos.md`](01_Estadistica_inferencial_conceptos.md)
-(población, muestra, variables, H0/H1, p-value, errores, supuestos) y se enfoca en la mecánica completa de
-**aplicar y leer una prueba de hipótesis**: cómo se plantea, qué resultados produce y cómo se interpretan.
-Aquí solo se explica la parte estadística — sin código de programación. Todos los ejemplos y ejercicios usan
+(población, muestra, variables, H0/H1, p-value, errores, supuestos) y se enfoca en cómo
+**aplicar y leer una prueba de hipótesis**: cómo se plantea, qué resultados da y cómo se entienden.
+Aquí solo se explica la parte estadística, sin código de programación. Todos los ejemplos y ejercicios usan
 `StudentsPerformance.csv` (1000 estudiantes), el mismo *dataset* del portafolio; si quieres ver cómo se
 calcula todo esto con Python, esa versión está en el *notebook* del portafolio y en
 [`Taller_02_Prueba_Hipotesis.md`](Taller_03_Prueba_Hipotesis_conceptos.md).
@@ -15,18 +15,18 @@ aplican paso a paso, sigue leyendo aquí.
 
 ## 1. ¿Qué es una prueba de hipótesis y para qué sirve?
 
-Todos los días tomamos decisiones con información incompleta: un entrenador decide si un nuevo método de
-entrenamiento realmente mejora el rendimiento del equipo, o si el buen resultado del último mes fue
-casualidad; una tienda decide si una promoción realmente aumentó las ventas, o si coincidió con un fin de
-semana con más gente en la calle.
+Todos los días tomamos decisiones sin tener toda la información. Un entrenador se pregunta si un nuevo método
+de entrenamiento de verdad mejora al equipo, o si el buen resultado del último mes fue pura casualidad. Una
+tienda se pregunta si una promoción de verdad vendió más, o si coincidió con un fin de semana con más gente
+en la calle.
 
-Una **prueba de hipótesis** es el procedimiento formal para responder ese tipo de preguntas: usa una
-**muestra** de datos para decidir si un patrón que observamos (una diferencia entre grupos, una relación entre
-variables) es real, o si es lo bastante pequeño como para explicarse solo por el azar del muestreo.
+Una **prueba de hipótesis** es un paso a paso para responder ese tipo de preguntas: usa una
+**muestra** de datos (un grupito) para decidir si algo que vimos (una diferencia entre grupos, una relación
+entre variables) es real, o si es tan pequeño que se explica solo por suerte al escoger la muestra.
 
 En nuestro caso: algunos estudiantes tomaron un curso de preparación antes del examen y otros no. ¿El curso
-realmente está asociado con mejores notas, o la diferencia que se ve en los datos podría deberse simplemente
-a qué estudiantes quedaron en la muestra?
+de verdad va de la mano con mejores notas, o la diferencia que se ve en los datos podría ser solo suerte, por
+los estudiantes que quedaron en la muestra?
 
 **Ejercicio 1.** Para cada situación con `StudentsPerformance.csv`, decide si es (o no) una candidata natural
 para una prueba de hipótesis, y explica por qué:
@@ -41,15 +41,15 @@ en los datos.
 <details>
 <summary>Ver solución explicada</summary>
 
-a) **Sí es candidata.** Hay una comparación entre grupos y una pregunta de generalización: ¿la diferencia
-observada refleja algo real de la población, o es azar de la muestra?
+a) **Sí es candidata.** Hay una comparación entre grupos y queremos generalizar: ¿la diferencia que vimos
+es algo real de toda la población, o es suerte de la muestra?
 
-b) **No es candidata.** Es pura descripción/conteo (estadística descriptiva): no hay ninguna comparación con
-incertidumbre por resolver, solo se está resumiendo lo que ya se observó.
+b) **No es candidata.** Es solo contar (estadística descriptiva): no hay ninguna duda que resolver, solo se
+resume lo que ya se vio.
 
 c) **Sí es candidata.** Aunque aquí la pregunta es sobre una relación entre dos variables numéricas (una
-correlación) y no sobre una diferencia entre grupos, sigue siendo el mismo tipo de salto: de "lo que vi en
-la muestra" a "lo que sería cierto en la población".
+correlación) y no sobre una diferencia entre grupos, es el mismo tipo de salto: de "lo que vi en la
+muestra" a "lo que sería cierto en la población".
 
 </details>
 
@@ -57,19 +57,19 @@ la muestra" a "lo que sería cierto en la población".
 
 ## 2. H0 y H1, en notación formal
 
-Recordando el documento `01`: toda prueba de hipótesis arranca con dos afirmaciones que compiten entre sí.
+Recordando el documento `01`: toda prueba de hipótesis arranca con dos afirmaciones que compiten, como dos equipos en un partido.
 
 - **H0 (hipótesis nula):** no hay diferencia / no hay efecto / no hay relación. Se escribe, por ejemplo, como
-  μ₁ = μ₂ (las medias de los dos grupos son iguales).
+  μ₁ = μ₂ (las medias, o promedios, de los dos grupos son iguales).
 - **H1 (hipótesis alternativa):** sí hay diferencia. Se escribe μ₁ ≠ μ₂ (prueba de dos colas) o μ₁ > μ₂ /
   μ₁ < μ₂ si la pregunta tiene una dirección específica (prueba de una cola).
 
-En este documento trabajaremos siempre con pruebas de **dos colas** (no asumimos de antemano en qué dirección
-iría la diferencia), que es el caso más común y más conservador.
+En este documento trabajaremos siempre con pruebas de **dos colas** (no suponemos de antemano quién saldrá
+más alto: solo preguntamos si hay diferencia), que es el caso más común y el más prudente.
 
 Para comparar más de dos grupos a la vez se usa una prueba distinta a la t de Student, llamada **ANOVA**
-(*Análisis de Varianza*): en vez de comparar los grupos de dos en dos, los compara todos juntos en un solo
-test. La aplicarás con código en `Taller_03_Prueba_Hipotesis_conceptos.md`; aquí trabajemos primero las
+(*Análisis de Varianza*): en vez de comparar los grupos de dos en dos, los compara todos juntos de una sola
+vez. La aplicarás con código en `Taller_03_Prueba_Hipotesis_conceptos.md`; aquí trabajemos primero las
 hipótesis.
 
 **Ejercicio 2.** Quieres investigar si el nivel educativo de los padres (`parental level of education`, que
@@ -85,10 +85,9 @@ b) ¿Por qué H0 no se puede escribir simplemente como "las medias son diferente
 a) **H0:** μ₁ = μ₂ = μ₃ = μ₄ = μ₅ = μ₆ (las medias de `math score` son iguales en los 6 grupos). **H1:** al
 menos una de las medias es diferente de las demás.
 
-b) Porque "las medias son diferentes" sugiere que *todas* difieren entre sí, y eso no es lo que se pone a
-prueba. H1 solo afirma que existe *al menos una* diferencia en algún par de grupos — podría ser que 5 de los
-6 grupos tengan medias casi idénticas y uno solo se separe del resto, y aun así H1 sería la conclusión
-correcta. (Dato real: al comparar estos 6 grupos se obtiene *p* = 5.59×10⁻⁶ → se rechaza H0; para saber
+b) Porque "las medias son diferentes" suena a que *todas* son distintas entre sí, y eso no es lo que se
+prueba. H1 solo dice que existe *al menos una* diferencia en algún par de grupos: podría ser que 5 de los
+6 grupos tengan medias casi idénticas y uno solo se separe del resto, y aun así H1 sería correcta. (Dato real: al comparar estos 6 grupos se obtiene *p* = 5.59×10⁻⁶ → se rechaza H0; para saber
 *cuáles* grupos específicos difieren haría falta una prueba adicional, llamada comparación *post-hoc*, que
 queda fuera del alcance de este documento.)
 
@@ -98,25 +97,26 @@ queda fuera del alcance de este documento.)
 
 > F = MSB / MSW = [SSB / (k−1)] / [SSW / (N−k)]
 >
-> - SSB (*suma de cuadrados entre grupos*) = Σ nᵢ(x̄ᵢ − x̄)² → qué tan separadas están las medias de los
+> - SSB (*suma de cuadrados entre grupos*) = Σ nᵢ(x̄ᵢ − x̄)² → qué tan separados están los promedios de los
 >   grupos entre sí
-> - SSW (*suma de cuadrados dentro de los grupos*) = ΣΣ(xᵢⱼ − x̄ᵢ)² → qué tan dispersos son los datos
+> - SSW (*suma de cuadrados dentro de los grupos*) = ΣΣ(xᵢⱼ − x̄ᵢ)² → qué tan regados están los datos
 >   dentro de cada grupo
 > - k = número de grupos; N = tamaño total de la muestra
 >
 > Con los 6 niveles educativos: SSB ≈ 7295.6, SSW ≈ 222393.5, dfB = k−1 = 5, dfW = N−k = 994 → **F = 6.52**
-> (el mismo *p* = 5.59×10⁻⁶ del Ejercicio 2). Un F grande significa que la variabilidad *entre* grupos supera
-> bastante a la variabilidad *dentro* de cada grupo — señal de que sí hay diferencias reales.
+> (el mismo *p* = 5.59×10⁻⁶ del Ejercicio 2). Un F grande significa que la variación *entre* grupos supera
+> bastante a la variación *dentro* de cada grupo, señal de que sí hay diferencias reales. Es como notar que
+> los equipos de un colegio se diferencian más entre sí que los jugadores dentro de cada equipo.
 
 ---
 
 ## 3. Nivel de significancia (α) y valor p
 
-- **α (nivel de significancia):** el umbral de riesgo que aceptamos de antemano para rechazar H0 por error.
-  Por convención (Fisher, principios del siglo XX), se usa **α = 0.05**.
-- **p-value:** la probabilidad de observar un resultado tan extremo como el tuyo (o más), **asumiendo que H0
-  es cierta**. No es la probabilidad de que H0 sea verdadera — es una probabilidad *condicional* sobre los
-  datos, dado H0.
+- **α (nivel de significancia):** la línea que dibujamos de antemano: el riesgo que aceptamos de rechazar H0
+  por error. Por convención (Fisher, principios del siglo XX), se usa **α = 0.05**.
+- **p-value:** la probabilidad de ver un resultado tan extremo como el tuyo (o más), **suponiendo que H0
+  es cierta**. No es la probabilidad de que H0 sea verdadera: es una probabilidad *condicional* (depende de
+  una suposición) sobre los datos, dado H0.
 
 **Regla de decisión:**
 
@@ -129,9 +129,9 @@ queda fuera del alcance de este documento.)
 
 > estadístico = (diferencia observada − diferencia esperada bajo H0) / error estándar de la diferencia
 >
-> Todas las pruebas que verás en este documento (t, F, U) siguen esta misma lógica; solo cambia cómo se
+> Todas las pruebas que verás en este documento (t, F, U) siguen esta misma idea; solo cambia cómo se
 > calcula el "error estándar de la diferencia" en cada caso. Entre más grande el estadístico (en valor
-> absoluto), más raro sería el resultado si H0 fuera cierta — y más chico el p-value.
+> absoluto), más raro sería el resultado si H0 fuera cierta, y más chico el p-value.
 
 **Ejercicio 3.** Aplicaste una prueba y obtuviste *p*-value = 0.023, con α = 0.05.
 
@@ -147,8 +147,8 @@ a) Como 0.023 < 0.05, **se rechaza H0**.
 b) "Hay evidencia estadísticamente significativa de que existe una diferencia entre los grupos."
 
 c) Confundirías dos probabilidades distintas: el *p*-value es la probabilidad de los datos observados
-**asumiendo que H0 es cierta** — P(datos | H0) —, no la probabilidad de que H0 sea cierta dados los datos —
-P(H0 | datos). Son cantidades diferentes y no se pueden intercambiar (es el mismo error lógico que confundir
+**suponiendo que H0 es cierta**, P(datos | H0), no la probabilidad de que H0 sea cierta dados los datos,
+P(H0 | datos). Son cantidades diferentes y no se pueden intercambiar (es el mismo error que confundir
 "la probabilidad de toser si tienes gripa" con "la probabilidad de tener gripa si toses").
 
 </details>
@@ -165,7 +165,7 @@ P(H0 | datos). Son cantidades diferentes y no se pueden intercambiar (es el mism
    prueba de Levene), para decidir entre una prueba paramétrica o no paramétrica.
 5. **Aplicar la prueba** y obtener el estadístico y el p-value.
 6. **Comparar el p-value con α** y tomar la decisión sobre H0.
-7. **Traducir el resultado a lenguaje natural**, conectado con la pregunta original — un número solo no le
+7. **Contar el resultado con palabras sencillas**, conectado con la pregunta original: un número solo no le
    sirve a nadie.
 
 **La fórmula de Levene (paso 4, homogeneidad de varianzas):**
@@ -174,8 +174,8 @@ P(H0 | datos). Son cantidades diferentes y no se pueden intercambiar (es el mism
 >
 > W = [(N−k)/(k−1)] × [Σ nᵢ(Z̄ᵢ − Z̄)²] / [ΣΣ(Zᵢⱼ − Z̄ᵢ)²]
 >
-> La idea: primero mides qué tan lejos está cada dato de la mediana de su propio grupo (Zᵢⱼ); si esas
-> distancias son parecidas entre grupos, las varianzas son homogéneas. (La prueba de Shapiro-Wilk, para
+> La idea: primero mides qué tan lejos está cada dato de la mediana (el valor del medio) de su propio grupo
+> (Zᵢⱼ); si esas distancias son parecidas entre grupos, las varianzas son homogéneas. (La prueba de Shapiro-Wilk, para
 > normalidad, tiene una fórmula más compleja que no se calcula a mano — siempre se deja a
 > `scipy.stats.shapiro()`.)
 
@@ -193,13 +193,13 @@ Shapiro-Wilk grupo B → *p* = 0.41; Levene (varianzas) → *p* = 0.03.
 a) No de forma conjunta: el grupo A tiene *p* = 0.002 (< 0.05, se rechaza la normalidad); el grupo B sí
 parece normal (*p* = 0.41).
 
-b) No: Levene da *p* = 0.03 (< 0.05), por lo que se rechaza la homogeneidad de varianzas — los dos grupos
-tienen variabilidad distinta.
+b) No: Levene da *p* = 0.03 (< 0.05), por lo que se rechaza la homogeneidad de varianzas: los dos grupos
+tienen variación distinta.
 
 c) Con normalidad y homogeneidad fallando, lo más apropiado es la prueba de **Mann-Whitney U** (no
-paramétrica, no exige ninguno de los dos supuestos). Si por alguna razón se prefiere una prueba paramétrica,
-existe una variante de la prueba t diseñada justamente para cuando las varianzas no son homogéneas: la
-**prueba t de Welch**, que no asume varianzas iguales entre grupos.
+paramétrica: no exige ninguno de los dos supuestos). Si por alguna razón se prefiere una prueba paramétrica,
+existe una variante de la prueba t pensada justo para cuando las varianzas no son homogéneas: la
+**prueba t de Welch**, que no supone varianzas iguales entre grupos.
 
 </details>
 
@@ -228,10 +228,10 @@ mujeres?
 (varianzas) → *p* = 0.556.
 
 Ambos grupos obtienen *p-value* < 0.05 en Shapiro-Wilk (formalmente, se rechaza la normalidad), pero Levene
-indica varianzas homogéneas (*p* = 0.556). Con muestras grandes (n > 480 por grupo), Shapiro-Wilk es muy
-sensible a desviaciones pequeñas de la normalidad que no invalidan la prueba t gracias al **Teorema del
-Límite Central** — por eso, en la práctica, se reporta la prueba t como principal y Mann-Whitney U como
-verificación, en vez de descartar la prueba t por completo.
+indica varianzas homogéneas (*p* = 0.556). Con muestras grandes (n > 480 por grupo), Shapiro-Wilk se alarma
+por diferencias muy pequeñas con la normalidad, que no estorban a la prueba t gracias al **Teorema del
+Límite Central** (con muchos datos, los promedios se portan casi "normal"). Por eso, en la práctica, se
+reporta la prueba t como principal y Mann-Whitney U como verificación, en vez de descartar la prueba t.
 
 **Paso 5 — Aplicar la prueba t** de Student: t = 5.3832, df = 998, *p*-value = 9.12×10⁻⁸. Como verificación,
 Mann-Whitney U: *p*-value = 4.28×10⁻⁷ (misma conclusión).
@@ -244,14 +244,15 @@ Mann-Whitney U: *p*-value = 4.28×10⁻⁷ (misma conclusión).
 
 Con los números de la tabla del Paso 3 (n₁=482, x̄₁=68.73, s₁=14.36; n₂=518, x̄₂=63.63, s₂=15.49): sp² ≈
 223.68, SE ≈ 0.947, t ≈ (68.73−63.63)/0.947 ≈ 5.39 — muy cerca del 5.3832 que da `scipy.stats.ttest_ind`
-con los datos exactos (la pequeña diferencia es solo por el redondeo de la tabla).
+con los datos exactos (la pequeña diferencia es solo porque la tabla redondea los números).
 
 **Paso 6 — Decisión.** p-value ≪ α (0.05) en ambas pruebas → **se rechaza H0**.
 
-**Paso 7 — Interpretación.** Hay evidencia estadísticamente muy fuerte de que el puntaje promedio de
-matemáticas difiere entre hombres y mujeres en esta muestra: los hombres promedian cerca de 5 puntos más. Al
-tratarse de datos observacionales (no un experimento aleatorizado), esto es una **asociación**, no una prueba
-de causalidad — podría reflejar factores sociales o educativos de fondo no registrados en el *dataset*.
+**Paso 7 — Interpretación.** Hay evidencia estadística muy fuerte de que el puntaje promedio de
+matemáticas es distinto entre hombres y mujeres en esta muestra: los hombres promedian cerca de 5 puntos más. Como
+son datos que solo se observaron (no un experimento donde se asignan los grupos al azar), esto es una **asociación**
+(dos cosas que van juntas), no una prueba de causalidad (que una cause la otra). Podría reflejar factores
+sociales o educativos que no están en el *dataset*.
 
 **Ejercicio 5.** Repite el razonamiento de los pasos 6 y 7 (decisión e interpretación) con estos resultados,
 ya calculados, para `writing score` según `lunch`:
@@ -274,10 +275,10 @@ ya calculados, para `writing score` según `lunch`:
 
 a) Ambas pruebas dan *p*-value muchísimo menor que α = 0.05 → **se rechaza H0**.
 
-b) "Hay evidencia estadísticamente muy fuerte de que el puntaje de escritura difiere según el tipo de
+b) "Hay evidencia estadística muy fuerte de que el puntaje de escritura es distinto según el tipo de
 almuerzo: los estudiantes con almuerzo `standard` promedian cerca de 7.8 puntos más que los de
-`free/reduced`. Al ser datos observacionales, esto es una asociación — podría reflejar diferencias
-socioeconómicas de fondo — y no prueba que el tipo de almuerzo *cause* directamente el puntaje."
+`free/reduced`. Como son datos observados, esto es una asociación (podría reflejar diferencias
+socioeconómicas de fondo) y no prueba que el tipo de almuerzo *cause* directamente el puntaje."
 
 </details>
 
@@ -285,29 +286,31 @@ socioeconómicas de fondo — y no prueba que el tipo de almuerzo *cause* direct
 
 ## 6. Errores comunes al interpretar resultados
 
-- **"No significativo" ≠ "no hay diferencia".** Un p-value alto solo indica que no hay evidencia suficiente
-  con estos datos; no demuestra que H0 sea verdadera.
+- **"No significativo" ≠ "no hay diferencia".** Un p-value alto solo dice que con estos datos no hay
+  evidencia suficiente; no demuestra que H0 sea verdadera. Es como no encontrar tus llaves: no prueba que no
+  estén en la casa.
 - **p pequeño ≠ efecto grande.** El p-value mide qué tan improbable es el resultado bajo H0, no qué tan
-  grande es la diferencia. Con muestras grandes (como n=1000), hasta diferencias pequeñas producen p-values
-  diminutos — para el tamaño del efecto se usan otras medidas (p. ej., la diferencia de medias en unidades
+  grande es la diferencia. Con muestras grandes (como n=1000), hasta diferencias pequeñas dan p-values
+  diminutos. Para el tamaño del efecto se usan otras medidas (p. ej., la diferencia de medias en unidades
   reales, o *Cohen's d*).
-- **Asociación ≠ causalidad.** Rechazar H0 en datos observacionales no prueba que una variable *cause* la
-  otra; podría haber variables de confusión de por medio.
+- **Asociación ≠ causalidad.** Rechazar H0 en datos observados no prueba que una variable *cause* la
+  otra; podría haber una tercera cosa de por medio (una variable de confusión).
 - **"Pescar" resultados (*p-hacking*).** Probar muchas combinaciones de variables hasta encontrar una con
-  *p* < 0.05, y reportar solo esa, es engañoso: con suficientes intentos, algo "dará significativo" por puro
-  azar.
+  *p* < 0.05, y contar solo esa, es engañoso: con suficientes intentos, algo "saldrá significativo" por pura
+  suerte.
 
 **La fórmula de Cohen's d (tamaño del efecto):**
 
 > d = (x̄₁ − x̄₂) / sp
 >
-> Usa la misma varianza combinada (sp, de la fórmula de la prueba t) para expresar la diferencia en
-> "unidades de desviación estándar". A diferencia del p-value, d no depende del tamaño de la muestra. Por
+> Usa la misma varianza combinada (sp, de la fórmula de la prueba t) para medir la diferencia en
+> "unidades de desviación estándar" (qué tan grande es la diferencia comparada con lo revueltos que están los
+> datos). A diferencia del p-value, d no depende del tamaño de la muestra. Por
 > convención: d ≈ 0.2 es un efecto chico, 0.5 mediano, 0.8 grande.
 >
-> Para `math score` según `gender`: d ≈ 0.34 (efecto chico-a-mediano) — a pesar de que el p-value fue
-> astronómicamente chiquito (9.12×10⁻⁸). Ahí está, en números, el punto de "p pequeño ≠ efecto grande": la
-> significancia estadística y el tamaño real del efecto son dos preguntas distintas.
+> Para `math score` según `gender`: d ≈ 0.34 (efecto chico-a-mediano), a pesar de que el p-value fue
+> chiquitísimo (9.12×10⁻⁸). Ahí está, en números, la idea de "p pequeño ≠ efecto grande": que el resultado
+> sea "significativo" y qué tan grande es el efecto son dos preguntas distintas.
 
 **Ejercicio 6.** Un compañero concluye: *"Obtuve un p-value de 0.001, así que estoy 99.9% seguro de que el
 curso de preparación causa la mejora en la nota."*
@@ -317,14 +320,14 @@ Identifica **dos** errores distintos en esta afirmación y corrígelos.
 <details>
 <summary>Ver solución explicada</summary>
 
-**Error 1 — Mal uso del p-value como "certeza".** Un p-value de 0.001 no significa "99.9% de seguridad de que
+**Error 1 — Usar el p-value como "certeza".** Un p-value de 0.001 no significa "99.9% de seguridad de que
 H1 es cierta". El p-value no mide la probabilidad de una hipótesis; mide qué tan compatibles son los datos
-con H0. Nunca se resta de 1 para obtener una "probabilidad de H1".
+con H0. Nunca se le resta a 1 para obtener una "probabilidad de H1".
 
-**Error 2 — Afirmar causalidad a partir de datos observacionales.** Rechazar H0 solo indica una diferencia
-estadísticamente significativa entre grupos; no prueba que una variable *cause* la otra. Para hablar de
-causa se necesitaría, por ejemplo, un experimento aleatorizado (asignar al azar quién toma el curso y quién
-no), algo que este *dataset* no tiene.
+**Error 2 — Decir que una cosa causa la otra solo con datos observados.** Rechazar H0 solo indica una
+diferencia estadísticamente significativa entre grupos; no prueba que una variable *cause* la otra. Para
+hablar de causa se necesitaría, por ejemplo, un experimento aleatorizado (asignar al azar quién toma el curso
+y quién no), algo que este *dataset* no tiene.
 
 **Corrección:** "Obtuve un p-value de 0.001 (menor que α = 0.05), lo que es evidencia estadísticamente
 significativa de que el curso de preparación está asociado con una mejor nota — aunque, al ser datos
@@ -353,16 +356,16 @@ a) Con la muestra pequeña **no se rechaza H0** (0.2585 ≥ 0.05); con el grupo 
 (1.08×10⁻⁸ < 0.05).
 
 b) Lo único que cambió fue el tamaño de la muestra (n = 10 por grupo vs. n = 89 y 140); la diferencia real
-entre los grupos es parecida en los dos casos, pero con pocos datos hay demasiada incertidumbre para
-detectarla con confianza — al estudio pequeño le falta "poder estadístico". Es el error "p pequeño ≠ efecto
-grande" visto al revés: aquí un efecto real puede quedar sin detectar solo por falta de muestra, no porque
-no exista. (Misma idea que el Ejercicio 6 de `Taller_02_Estadistica_inferencial_conceptos.md`, con una
+entre los grupos es parecida en los dos casos, pero con pocos datos hay demasiada duda para
+notarla con confianza: al estudio pequeño le falta "poder estadístico". Es la idea de "p pequeño ≠ efecto
+grande" vista al revés: aquí un efecto real puede quedar sin detectar solo por falta de datos, no porque
+no exista. Es como tratar de saber quién es el más alto de dos salones midiendo solo a 10 niños de cada uno. (Misma idea que el Ejercicio 6 de `Taller_02_Estadistica_inferencial_conceptos.md`, con una
 submuestra de 50 estudiantes.)
 
-c) No. "No se rechaza H0" no equivale a "H0 es verdadera": solo significa que, con esos 10 estudiantes por
+c) No. "No se rechaza H0" no es lo mismo que "H0 es verdadera": solo significa que, con esos 10 estudiantes por
 grupo, no hubo evidencia suficiente. El resultado con el grupo completo muestra que la diferencia sí existe;
-la muestra pequeña simplemente no alcanzaba para detectarla con confianza — este es justamente el riesgo de
-un **error tipo II** (ver Ejercicio 8).
+la muestra pequeña no alcanzaba para notarla con confianza. Este es justo el riesgo de un
+**error tipo II** (no darse cuenta de algo real; ver Ejercicio 8).
 
 </details>
 
@@ -378,11 +381,11 @@ c) ¿Cuál de los dos te parece más grave en este caso? Justifica (no hay una �
 <details>
 <summary>Ver solución explicada</summary>
 
-a) **Error tipo I:** rechazar H0 cuando en realidad es verdadera — es decir, concluir que el tratamiento
+a) **Error tipo I** (falsa alarma): rechazar H0 cuando en realidad es verdadera; es decir, concluir que el tratamiento
 nuevo funciona mejor cuando en realidad no hace ninguna diferencia. Consecuencia: se adopta un tratamiento
 que no aporta beneficio real, con sus costos y posibles efectos secundarios innecesarios.
 
-b) **Error tipo II:** no rechazar H0 cuando en realidad es falsa — es decir, concluir que no hay diferencia
+b) **Error tipo II** (no darse cuenta): no rechazar H0 cuando en realidad es falsa; es decir, concluir que no hay diferencia
 cuando el tratamiento nuevo sí es mejor. Consecuencia: se descarta un tratamiento realmente efectivo,
 privando a futuros pacientes de un beneficio real.
 
@@ -399,7 +402,7 @@ respuesta con el contexto, no memorizar cuál error es "siempre peor".
 
 | Concepto | En una frase |
 |---|---|
-| Prueba de hipótesis | Usar una muestra para decidir si un patrón observado es real o azar |
+| Prueba de hipótesis | Usar una muestra para decidir si algo que vimos es real o pura suerte |
 | H0 / H1 | "No pasa nada" vs. "sí pasa algo" |
 | α = 0.05 | El umbral de riesgo aceptado por convención |
 | p-value | Qué tan raro sería el resultado si H0 fuera cierta |

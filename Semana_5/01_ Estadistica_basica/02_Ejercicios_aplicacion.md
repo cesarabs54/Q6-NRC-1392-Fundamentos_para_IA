@@ -5,7 +5,7 @@
 **Basado en:** [`01_Estadistica_basica.md`](01_Estadistica_basica.md) — guía conceptual para el Portafolio de evidencias (Semana 6, `EIARV011_A6`)
 **Datos:** [`StudentsPerformance.csv`](StudentsPerformance.csv) — notas de 1000 estudiantes (matemáticas, lectura y escritura), más variables de contexto (género, tipo de almuerzo, curso de preparación, nivel educativo de los padres, grupo étnico).
 
-Este notebook desarrolla, con código Python real y ejecutado, un ejercicio práctico por cada una de las 10 secciones de `01_Estadistica_basica.md`. La numeración de los apartados coincide con la de esa guía, para que puedas ir de la explicación conceptual al código y viceversa.
+Este notebook tiene un ejercicio práctico, con código de Python que ya se ejecutó, por cada una de las 10 secciones de `01_Estadistica_basica.md`. Los números de los apartados son los mismos que en esa guía, así puedes pasar fácilmente de la explicación al código y de vuelta.
 
 
 ```python
@@ -120,7 +120,7 @@ df.head()
 
 ## 1. Tipos de variables
 
-**Ejercicio.** Clasifica automáticamente cada columna del *dataset* como cuantitativa o cualitativa, e identifica la variable dependiente y la independiente para la pregunta: *"¿el curso de preparación influye en la nota de matemáticas?"*
+**Ejercicio.** Deja que el código separe cada columna del *dataset* (la tabla de datos) en cuantitativa (números) o cualitativa (categorías). Luego identifica cuál es la variable dependiente (la que se mide) y cuál la independiente (la que podría influir) para la pregunta: *"¿el curso de preparación influye en la nota de matemáticas?"*
 
 
 ```python
@@ -159,7 +159,7 @@ print("  Variable independiente -> 'test preparation course' (cualitativa nomina
 
 ## 2. Población, muestra y tamaño de los grupos
 
-**Ejercicio.** Calcula el tamaño total de la muestra (n) y el tamaño de cada grupo para dos variables independientes candidatas: `test preparation course` y `race/ethnicity`.
+**Ejercicio.** Cuenta cuántos estudiantes hay en total (la muestra, n) y cuántos hay en cada grupo, para dos posibles variables independientes: `test preparation course` y `race/ethnicity`.
 
 
 ```python
@@ -193,9 +193,9 @@ print(df['race/ethnicity'].value_counts().sort_index())
 
 ## 3. Estadística descriptiva: el "dato típico"
 
-**Ejercicio.** Calcula la media, la mediana y la moda de las tres variables numéricas (`math score`, `reading score`, `writing score`) y compáralas en una sola tabla.
+**Ejercicio.** Calcula la media (el promedio), la mediana (el valor del medio) y la moda (el valor que más se repite) de las tres variables numéricas (`math score`, `reading score`, `writing score`) y ponlas juntas en una sola tabla.
 
-**Fórmulas:** $\bar{x} = \dfrac{\sum_{i=1}^{n} x_i}{n}$ (media); la mediana es el valor central de los datos ordenados; la moda es el valor más frecuente. Ver [Sección 3 de la guía conceptual](01_Estadistica_basica.md#3-estadística-descriptiva-el-dato-típico-paso-5-del-anexo).
+**Fórmulas:** $\bar{x} = \dfrac{\sum_{i=1}^{n} x_i}{n}$ (media); la mediana es el valor del centro de los datos ordenados; la moda es el valor que más se repite. Ver [Sección 3 de la guía conceptual](01_Estadistica_basica.md#3-estadística-descriptiva-el-dato-típico-paso-5-del-anexo).
 
 
 ```python
@@ -259,11 +259,11 @@ resumen_centro
 
 
 
-**Interpretación:** en las tres materias, la media y la mediana están muy cerca entre sí, lo que indica distribuciones bastante simétricas, sin un grupo extremo que distorsione el promedio (ver Sección 4 para confirmarlo con la dispersión).
+**Interpretación:** en las tres materias, la media y la mediana están muy cerca una de la otra. Eso quiere decir que los datos están repartidos de forma pareja a ambos lados del centro, sin un grupo extremo que mueva el promedio (en la Sección 4 lo confirmamos viendo qué tan dispersos están).
 
 ## 4. Estadística descriptiva: qué tan parejos son los datos
 
-**Ejercicio.** Para `math score`, calcula el rango, la desviación estándar y los cuartiles (Q1, Q2, Q3). Luego, usando la regla del rango intercuartílico (IQR), identifica cuántos estudiantes tienen una nota de matemáticas atípica (*outlier*).
+**Ejercicio.** Para `math score`, calcula el rango (la distancia entre la nota más alta y la más baja), la desviación estándar (qué tan lejos está cada nota del promedio, en promedio) y los cuartiles Q1, Q2 y Q3 (los cortes que parten las notas ordenadas en 4 partes iguales). Luego usa la regla del rango intercuartílico (IQR, la distancia entre Q3 y Q1) para contar cuántos estudiantes tienen una nota de matemáticas rara, muy lejos de las demás (*outlier*, o valor atípico).
 
 **Fórmulas:**
 
@@ -273,7 +273,7 @@ s = \sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}}, \qquad
 IQR = Q_3 - Q_1
 $$
 
-Límites para detectar *outliers*: $Q_1 - 1.5 \times IQR$ y $Q_3 + 1.5 \times IQR$.
+Límites para encontrar los *outliers* (los valores raros): $Q_1 - 1.5 \times IQR$ y $Q_3 + 1.5 \times IQR$.
 
 Ver [Sección 4 de la guía conceptual](01_Estadistica_basica.md#4-estadística-descriptiva-qué-tan-parejos-son-los-datos-paso-5-del-anexo).
 
@@ -311,7 +311,7 @@ print(f"Valores atípicos encontrados: {sorted(outliers.tolist())}")
 
 ## 5. Qué gráfico usar para cada análisis
 
-**Ejercicio.** Construye los tres gráficos mínimos que pide el taller: (a) un histograma de `math score` con la media y la mediana marcadas, (b) un boxplot de `math score` comparando los grupos de `test preparation course`, y (c) un diagrama de dispersión entre `reading score` y `writing score`.
+**Ejercicio.** Dibuja los tres gráficos mínimos que pide el taller: (a) un histograma (barras que muestran cuántos datos caen en cada rango de notas) de `math score`, con la media y la mediana marcadas; (b) un boxplot (diagrama de caja) de `math score` que compare los grupos de `test preparation course`; y (c) un diagrama de dispersión (una nube de puntos) entre `reading score` y `writing score`.
 
 
 ```python
@@ -373,11 +373,11 @@ plt.show()
     
 
 
-**Interpretación:** el histograma confirma la simetría de `math score` (media y mediana casi coinciden); el boxplot deja ver que el grupo `completed` tiene una caja desplazada hacia notas más altas que el grupo `none`; y la nube de puntos de lectura vs. escritura muestra una tendencia lineal creciente muy marcada, señal de una correlación fuerte (se calcula en la Sección 6).
+**Interpretación:** el histograma confirma que `math score` es simétrico (la media y la mediana casi coinciden); el boxplot muestra que la caja del grupo `completed` está más arriba, en notas más altas, que la del grupo `none`; y la nube de puntos de lectura contra escritura sube en una línea bien marcada, señal de una correlación fuerte (es decir, de que las dos notas suben juntas; se calcula en la Sección 6).
 
 ## 6. De describir a inferir: correlación entre variables numéricas
 
-**Ejercicio.** Calcula la matriz de correlación entre las tres variables numéricas e identifica el par de variables más fuertemente correlacionado.
+**Ejercicio.** Calcula la matriz de correlación (una tabla que dice qué tanto suben o bajan juntas las notas, de dos en dos) entre las tres variables numéricas e identifica cuál par está más fuertemente correlacionado.
 
 
 ```python
@@ -460,9 +460,9 @@ print("asociación estadística fuerte, pero por sí sola NO demuestra que una h
 
 ## 7. Formulación de hipótesis: H0 y H1
 
-**Ejercicio.** Redacta formalmente H0 y H1 para la pregunta *"¿el curso de preparación influye en la nota de matemáticas?"*, y calcula el promedio de cada grupo como primer indicio antes de aplicar la prueba formal (Secciones 8-10).
+**Ejercicio.** Escribe H0 (la hipótesis nula, que dice "no pasa nada especial") y H1 (la hipótesis alternativa, que dice "sí hay una diferencia") para la pregunta *"¿el curso de preparación influye en la nota de matemáticas?"*, y calcula el promedio de cada grupo como primera pista antes de aplicar la prueba formal (Secciones 8-10).
 
-**Notación formal:** $H_0: \mu_1 = \mu_2$ vs. $H_1: \mu_1 \neq \mu_2$, donde $\mu_1$ y $\mu_2$ son los promedios poblacionales de `math score` en cada grupo. Ver [Sección 7 de la guía conceptual](01_Estadistica_basica.md#7-formulación-de-hipótesis-h0-y-h1-paso-2-del-anexo).
+**Notación formal:** $H_0: \mu_1 = \mu_2$ vs. $H_1: \mu_1 \neq \mu_2$, donde $\mu_1$ y $\mu_2$ son los promedios de `math score` de cada grupo en toda la población (no solo en la muestra). Ver [Sección 7 de la guía conceptual](01_Estadistica_basica.md#7-formulación-de-hipótesis-h0-y-h1-paso-2-del-anexo).
 
 
 ```python
@@ -490,11 +490,11 @@ print(promedios_por_grupo)
 
 ## 8. Validación de supuestos: normalidad y homogeneidad de varianzas
 
-**Ejercicio.** Evalúa si `math score` cumple el supuesto de normalidad (prueba de Shapiro-Wilk) y si los dos grupos de `test preparation course` tienen varianzas homogéneas (prueba de Levene).
+**Ejercicio.** Revisa si `math score` cumple el supuesto de normalidad, es decir, si sus notas forman una campana (prueba de Shapiro-Wilk), y si los dos grupos de `test preparation course` tienen varianzas homogéneas, es decir, si están igual de dispersos (prueba de Levene).
 
 **Fórmulas:**
 
-Shapiro-Wilk (cuanto más cerca de 1, más "normal" es la distribución):
+Shapiro-Wilk (cuanto más cerca de 1, más se parece la distribución a una campana):
 
 $$
 W = \frac{\left(\sum_{i=1}^{n} a_i\, x_{(i)}\right)^2}{\sum_{i=1}^{n} (x_i - \bar{x})^2}
@@ -539,7 +539,7 @@ else:
 
 ## 9. Selección y ejecución de la prueba estadística inferencial
 
-**Ejercicio.** Con 2 grupos y varianzas homogéneas (Sección 8), aplica la prueba t de Student para muestras independientes sobre `math score` según `test preparation course`. Adicionalmente, aplica ANOVA para comparar `math score` entre los 5 grupos de `race/ethnicity`, y compárala con su alternativa no paramétrica (Kruskal-Wallis).
+**Ejercicio.** Como hay 2 grupos con varianzas homogéneas (Sección 8), aplica la prueba t de Student para muestras independientes (compara los promedios de dos grupos distintos) a `math score` según `test preparation course`. Además, aplica ANOVA (compara los promedios de 3 o más grupos) a `math score` entre los 5 grupos de `race/ethnicity`, y compárala con su alternativa no paramétrica (una prueba que no exige la forma de campana), Kruskal-Wallis.
 
 **Fórmulas:**
 
@@ -556,9 +556,9 @@ $$
 F = \frac{\text{MSB}}{\text{MSW}}
 $$
 
-(varianza entre grupos sobre varianza dentro de los grupos — ver fórmulas completas de MSB y MSW en la Sección 9 de la guía conceptual).
+(qué tanto cambian los promedios entre grupos, dividido entre qué tanto cambian los datos dentro de cada grupo; las fórmulas completas de MSB y MSW están en la Sección 9 de la guía conceptual).
 
-Kruskal-Wallis (versión no paramétrica de ANOVA, sobre los rangos $R_i$ de cada grupo, con $N$ el total de datos):
+Kruskal-Wallis (versión no paramétrica de ANOVA; trabaja con los rangos, o sea los puestos al ordenar los datos, $R_i$ de cada grupo, con $N$ el total de datos):
 
 $$
 H = \frac{12}{N(N+1)} \sum_{i=1}^{k} \frac{R_i^2}{n_i} - 3(N+1)
@@ -608,7 +608,7 @@ print(f"  r = {correlacion_r:.3f}, p-value = {p_corr:.3e}")
 
 ## 10. Resultados e interpretación: estadístico, p-value y decisión sobre H0
 
-**Ejercicio.** Escribe una función que, dado un *p-value* y un nivel de significancia (alfa = 0.05), devuelva en texto la decisión sobre H0. Aplícala a los cuatro resultados de la Sección 9 y redacta la conclusión final para el portafolio.
+**Ejercicio.** Escribe una función que reciba un *p-value* (qué tan raro sería el resultado si no pasara nada especial) y un nivel de significancia (alfa = 0.05, el límite que usamos para decidir), y devuelva en texto la decisión sobre H0. Aplícala a los cuatro resultados de la Sección 9 y escribe la conclusión final para el portafolio.
 
 **Fórmula:** $p = P\big(|T| \geq |t_{\text{obs}}| \mid H_0 \text{ verdadera}\big)$ para una prueba de dos colas. Ver [Sección 10 de la guía conceptual](01_Estadistica_basica.md#10-resultados-e-interpretación-el-estadístico-de-prueba-y-el-p-value-paso-8-del-anexo).
 
@@ -659,4 +659,4 @@ print("alta. Esta asociación estadística no implica, por sí sola, una relaci�
 
 ### Cierre
 
-Cada sección de este notebook reproduce, con código real, el mismo recorrido conceptual de `01_Estadistica_basica.md`: clasificar variables, describir la muestra, resumir con medidas de tendencia central y dispersión, visualizar, plantear hipótesis, validar supuestos, elegir la prueba correcta y, finalmente, interpretar el resultado en función de H0. Este mismo flujo es el que debes reproducir con el *dataset* que elijas para el Portafolio de evidencias (`EIARV011_A6`, Semana 6).
+Cada sección de este notebook sigue, con código real, los mismos pasos de `01_Estadistica_basica.md`: clasificar las variables, describir la muestra, resumir el centro y la dispersión de los datos, hacer gráficos, plantear hipótesis, revisar los supuestos, elegir la prueba correcta y, al final, explicar qué significa el resultado para H0. Estos mismos pasos son los que debes repetir con el *dataset* que elijas para el Portafolio de evidencias (`EIARV011_A6`, Semana 6).

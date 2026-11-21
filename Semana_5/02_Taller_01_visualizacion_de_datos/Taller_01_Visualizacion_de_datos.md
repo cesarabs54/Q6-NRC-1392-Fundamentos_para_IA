@@ -8,9 +8,9 @@
 
 ## Antes de empezar
 
-Este taller es 100 % práctico: vas a construir, uno por uno, los tipos de gráfico más comunes con la librería `matplotlib`, usando siempre el mismo *dataset* para que puedas comparar resultados entre ejercicios. Si necesitas repasar qué es la media, la mediana o los cuartiles antes de graficarlos, consulta [`01_Estadistica_basica.md`](../01_%20Estadistica_basica/01_Estadistica_Basica.md), en la carpeta vecina.
+Este taller es todo práctica: vas a dibujar, uno por uno, los tipos de gráfico más comunes con la librería `matplotlib` (una caja de herramientas de Python para hacer gráficos). Siempre usas el mismo *dataset* (la misma tabla de datos), así puedes comparar los resultados entre ejercicios. Si necesitas recordar qué es la media, la mediana o los cuartiles antes de graficarlos, mira [`01_Estadistica_basica.md`](../01_%20Estadistica_basica/01_Estadistica_Basica.md), en la carpeta vecina.
 
-**Recurso interactivo de apoyo (opcional):** antes de empezar, explora el [**recurso interactivo de la Semana 5**](https://cesarabs54.github.io/Fundamentos-IA-aplicacion-interactiva/Semana_5/index.html) — en particular el módulo "Qué gráfico usar" y el módulo "Mismos datos, impresiones distintas" (bins y escala del eje), que reproducen en el navegador las mismas preguntas de los Ejercicios 1 a 6. No reemplaza el desarrollo del taller, pero ayuda a entender los conceptos antes de aplicarlos en el *Notebook*.
+**Recurso interactivo de apoyo (opcional):** antes de empezar, explora el [**recurso interactivo de la Semana 5**](https://cesarabs54.github.io/Fundamentos-IA-aplicacion-interactiva/Semana_5/index.html) — en particular el módulo "Qué gráfico usar" y el módulo "Mismos datos, impresiones distintas" (bins y escala del eje), que muestran en el navegador las mismas preguntas de los Ejercicios 1 a 6. No reemplaza el taller, pero te ayuda a entender las ideas antes de usarlas en el *Notebook*.
 
 **Cómo trabajar el taller:**
 
@@ -34,13 +34,13 @@ df.head()
 
 ## ¿Por qué visualizar los datos?
 
-Un número suelto (como "la media es 66.09") es difícil de imaginar. Un gráfico, en cambio, se entiende de un vistazo. Por eso, antes de elegir un tipo de gráfico siempre conviene hacerse una pregunta: **¿qué tipo de variable quiero mostrar, y qué quiero que la persona que lo vea entienda?** Esa pregunta guía todo este taller y se resume en esta tabla, a la que volverás varias veces:
+Un número suelto (como "la media es 66.09") cuesta imaginarlo. Un gráfico, en cambio, se entiende de un vistazo, como una foto frente a una descripción larga. Por eso, antes de elegir un gráfico, hazte siempre esta pregunta: **¿qué tipo de variable quiero mostrar, y qué quiero que entienda quien lo vea?** Esa pregunta guía todo el taller y se resume en esta tabla, a la que vas a volver varias veces:
 
 | Lo que tengo | Lo que quiero mostrar | Gráfico recomendado |
 |---|---|---|
 | 1 variable de categorías (palabras) | Cuántos casos hay de cada categoría | Gráfico de barras |
 | 1 variable numérica | Cómo se distribuyen los valores (forma, dónde se concentran) | Histograma |
-| 1 variable numérica, comparada entre grupos | Diferencias de mediana, dispersión y valores atípicos entre grupos | Diagrama de caja (*boxplot*) |
+| 1 variable numérica, comparada entre grupos | Diferencias entre grupos en la mediana (el valor del medio), la dispersión (qué tan repartidos están los datos) y los valores atípicos (los muy raros) | Diagrama de caja (*boxplot*) |
 | 2 variables numéricas | Si existe una relación o patrón conjunto entre ambas | Diagrama de dispersión (*scatter*) |
 | 1 variable de categorías, como parte de un total | Qué proporción (%) representa cada categoría del total | Gráfico de pastel (*pie*) — con cuidado, ver Ejercicio 5 |
 
@@ -48,7 +48,7 @@ Un número suelto (como "la media es 66.09") es difícil de imaginar. Un gráfic
 
 ## Ejercicio 1 — Gráfico de barras: contar categorías
 
-Cuando una columna tiene **palabras** (categorías), como `test preparation course`, lo primero que solemos hacer es contar cuántas veces aparece cada una. Esa tabla de conteos se grafica de forma natural con un **gráfico de barras**: una barra por categoría, con una altura igual a su conteo.
+Cuando una columna tiene **palabras** (categorías), como `test preparation course`, lo primero que se hace es contar cuántas veces aparece cada una. Esos conteos se dibujan muy bien con un **gráfico de barras**: una barra por categoría, y cuantas más veces aparece la categoría, más alta es su barra.
 
 ```python
 conteo = df["test preparation course"].value_counts()
@@ -72,7 +72,7 @@ c) ¿Por qué no tendría sentido hacer este mismo gráfico con la columna `math
 
 ## Ejercicio 2 — Histograma: la forma de una variable numérica
 
-Un histograma agrupa los valores numéricos en "cajones" (*bins*) de rangos iguales y cuenta cuántos datos caen en cada uno. Sirve para ver de un vistazo si los datos se concentran en el centro, si hay valores muy altos o muy bajos, y qué tan simétrica es la distribución.
+Un histograma reparte los valores numéricos en "cajones" (*bins*) del mismo ancho y cuenta cuántos datos caen en cada uno, como cuando separas monedas en vasos según su valor. Sirve para ver de un vistazo si los datos se juntan en el centro, si hay valores muy altos o muy bajos, y si los dos lados se ven parecidos (simetría).
 
 ```python
 math = df["math score"]
@@ -102,7 +102,7 @@ c) Repite el ejercicio con `reading score` en vez de `math score`. ¿La forma se
 
 ## Ejercicio 3 — Diagrama de caja (*boxplot*): comparar grupos
 
-El *boxplot* dibuja, para cada grupo, una caja entre el primer cuartil (Q1) y el tercer cuartil (Q3), una línea en la mediana, y puntos sueltos para los valores atípicos (*outliers*). Es la mejor forma de comparar varios grupos numéricos al mismo tiempo.
+El *boxplot* (diagrama de caja) dibuja, para cada grupo, una caja que va del primer cuartil (Q1) al tercer cuartil (Q3), es decir, donde queda la mitad central de los datos. Dentro de la caja hay una línea en la mediana (el valor del medio), y los puntos sueltos son los valores atípicos (*outliers*), los que están muy lejos del resto. Es una forma muy buena de comparar varios grupos al mismo tiempo.
 
 ```python
 sin_curso = df.loc[df["test preparation course"] == "none", "math score"]
@@ -126,7 +126,7 @@ c) A partir del gráfico, ¿dirías que el curso de preparación está relaciona
 
 ## Ejercicio 4 — Diagrama de dispersión: relación entre dos variables numéricas
 
-Cuando se tienen dos variables numéricas para el mismo estudiante (por ejemplo, su nota de lectura y su nota de escritura), un **diagrama de dispersión** ubica cada estudiante como un punto: su posición horizontal es una variable, y su posición vertical es la otra. Si los puntos forman una nube que sube en diagonal, hay una relación entre las dos variables.
+Si tienes dos números para cada estudiante (por ejemplo, su nota de lectura y su nota de escritura), un **diagrama de dispersión** pone a cada estudiante como un punto: hacia el lado va una nota y hacia arriba va la otra. Si los puntos forman una nube que sube en diagonal, las dos variables están relacionadas: cuando una sube, la otra tiende a subir.
 
 ```python
 plt.figure(figsize=(6, 6))
@@ -143,14 +143,14 @@ print(f"Correlación reading-writing: ____")
 **Preguntas:**
 
 a) Describe con tus palabras la forma de la nube de puntos: ¿sube, baja, o no muestra ningún patrón?
-b) El número de correlación que imprimiste va de -1 a 1. Según ese número, ¿la relación es fuerte o débil? ¿Positiva o negativa?
+b) El número de correlación que imprimiste (mide qué tanto suben o bajan juntas las dos notas) va de -1 a 1. Según ese número, ¿la relación es fuerte o débil? ¿Positiva o negativa?
 c) Cambia `"writing score"` por `"math score"` en el `scatter` (deja `reading score` en el eje X). ¿La nube de puntos se ve igual de "apretada" o más dispersa que la anterior?
 
 ---
 
 ## Ejercicio 5 — Gráfico de pastel: proporciones de un total
 
-El gráfico de pastel (*pie chart*) muestra qué porcentaje del total representa cada categoría, como si fuera una torta repartida en pedazos. Funciona bien con **pocas categorías** (2 a 5); con muchas categorías se vuelve difícil de leer.
+El gráfico de pastel (*pie chart*) muestra qué porcentaje del total ocupa cada categoría, como una torta cortada en pedazos. Funciona bien con **pocas categorías** (2 a 5); con muchas, los pedazos quedan tan pequeños que cuesta leerlo.
 
 ```python
 conteo_almuerzo = df["lunch"].value_counts()
@@ -172,7 +172,7 @@ c) Con lo que observaste en b), ¿en qué casos usarías un gráfico de barras e
 
 ## Ejercicio 6 — Barras para comparar el promedio de varios grupos
 
-También se puede usar un gráfico de barras para comparar un **promedio** (no solo un conteo) entre varias categorías. Aquí se compara la nota media de matemáticas entre los 5 grupos de `race/ethnicity`.
+También puedes usar un gráfico de barras para comparar un **promedio** (no solo un conteo) entre varias categorías. Aquí se compara la nota media de matemáticas entre los 5 grupos de `race/ethnicity`.
 
 ```python
 promedio_por_grupo = df.groupby("race/ethnicity")["math score"].mean().sort_index()
@@ -189,7 +189,7 @@ plt.show()
 **Preguntas:**
 
 a) ¿Cuál grupo tiene el promedio más alto y cuál el más bajo?
-b) El eje Y de este gráfico **no empieza en 0**, a menos que tú lo fuerces. Agrega la línea `plt.ylim(0, 100)` justo antes de `plt.show()` y vuelve a correr el bloque. ¿Cambia tu impresión de qué tan grandes son las diferencias entre grupos?
+b) El eje Y (la línea vertical con los números) de este gráfico **no empieza en 0**, a menos que tú lo obligues. Agrega la línea `plt.ylim(0, 100)` justo antes de `plt.show()` y vuelve a correr el bloque. ¿Cambia tu impresión de qué tan grandes son las diferencias entre grupos?
 c) En tus palabras: ¿por qué el rango del eje Y puede hacer que una diferencia se vea "más dramática" o "más chiquita" de lo que realmente es?
 
 ---
