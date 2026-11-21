@@ -8,7 +8,7 @@
 
 ## Antes de empezar
 
-Este taller es todo práctica: vas a dibujar, uno por uno, los tipos de gráfico más comunes con la librería `matplotlib` (una caja de herramientas de Python para hacer gráficos). Siempre usas el mismo *dataset* (la misma tabla de datos), así puedes comparar los resultados entre ejercicios. Si necesitas recordar qué es la media, la mediana o los cuartiles antes de graficarlos, mira [`01_Estadistica_basica.md`](../01_%20Estadistica_basica/01_Estadistica_Basica.md), en la carpeta vecina.
+Este taller es todo práctica: vas a dibujar, uno por uno, los tipos de gráfico más comunes con la librería `matplotlib` (una caja de herramientas de Python para hacer gráficos). Siempre usas el mismo *dataset* (la misma tabla de datos), así puedes comparar los resultados entre ejercicios. Si necesitas recordar qué es la media, la mediana o los cuartiles antes de graficarlos, mira [`01_Estadistica_basica.md`](../Semana_5_Taller_1_%20Estadistica_basica/01_Estadistica_Basica.md), en la carpeta vecina.
 
 **Recurso interactivo de apoyo (opcional):** antes de empezar, explora el [**recurso interactivo de la Semana 5**](https://cesarabs54.github.io/Fundamentos-IA-aplicacion-interactiva/Semana_5/index.html) — en particular el módulo "Qué gráfico usar" y el módulo "Mismos datos, impresiones distintas" (bins y escala del eje), que muestran en el navegador las mismas preguntas de los Ejercicios 1 a 6. No reemplaza el taller, pero te ayuda a entender las ideas antes de usarlas en el *Notebook*.
 
@@ -224,5 +224,5 @@ Ya viste barras, histograma, *boxplot*, dispersión y pastel. Ahora te toca a ti
 
 ## Material relacionado
 
-Guía conceptual de estadística básica (sin código): [`01_Estadistica_basica.md`](../01_%20Estadistica_basica/01_Estadistica_Basica.md).
+Guía conceptual de estadística básica (sin código): [`01_Estadistica_basica.md`](../Semana_5_Taller_1_%20Estadistica_basica/01_Estadistica_Basica.md).
 Clave de respuestas de este taller (uso docente): [`Taller_01_Visualizacion_de_datos_profesor.md`](Taller_01_Visualizacion_de_datos_profesor.md).
