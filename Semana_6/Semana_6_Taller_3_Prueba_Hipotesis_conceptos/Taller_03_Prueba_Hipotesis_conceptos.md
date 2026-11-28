@@ -5,7 +5,7 @@
 **Dataset de trabajo:** `StudentsPerformance.csv` (1000 registros de estudiantes).
 
 Este taller desarrolla **en código Python** los 8 ejercicios conceptuales de
-[`02_Pruebas_Hipotesis_conceptos.md`](02_Pruebas_Hipotesis_conceptos.md). Ahí resolviste cada uno con papel y
+[`02_Pruebas_Hipotesis_conceptos.md`](../02_Pruebas_Hipotesis_conceptos.md). Ahí resolviste cada uno con papel y
 lápiz; aquí vas a comprobarlo con `pandas` y `scipy.stats`, paso a paso. Trabajen en parejas o grupos
 pequeños, en un *notebook* (Colab, Jupyter o Anaconda).
 
