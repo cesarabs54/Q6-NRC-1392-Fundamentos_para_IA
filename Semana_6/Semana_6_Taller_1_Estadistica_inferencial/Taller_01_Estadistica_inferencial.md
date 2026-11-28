@@ -2,11 +2,13 @@
 
 **Fundamentos para IA**
 
-**Dataset de referencia:** `StudentsPerformance.csv`. Todos los ejercicios son **solo estadística — sin
-código Python**: se resuelven razonando sobre resultados ya dados. El objetivo es afianzar los conceptos de
-estadística inferencial que vas a necesitar en las Semanas 7 y 8, cuando trabajes **regresión lineal**: probar
-hipótesis sobre una correlación, interpretar una pendiente y un intercepto, leer el coeficiente de
-determinación (R²), y reconocer los riesgos de extrapolar.
+**Dataset de referencia:** `StudentsPerformance.csv`. En esta versión los ejercicios son **solo estadística —
+sin código Python**: se resuelven razonando sobre resultados ya dados. Si quieres calcular esos mismos
+resultados con Python, usa la versión en *notebook*:
+[`Taller_01_Estadistica_inferencial.ipynb`](Taller_01_Estadistica_inferencial.ipynb). El objetivo es afianzar
+los conceptos de estadística inferencial que vas a necesitar en las Semanas 7 y 8, cuando trabajes
+**regresión lineal**: probar hipótesis sobre una correlación, interpretar una pendiente y un intercepto, leer
+el coeficiente de determinación (R²), y reconocer los riesgos de extrapolar.
 
 **Antes de empezar, recuerda:**
 
@@ -32,6 +34,12 @@ t = -9.98, p = 2.02×10⁻²².
 >
 > Arriba va la diferencia de medias; abajo, el error estándar combinado de los dos grupos. (La fórmula
 > completa de Levene está en `02_Pruebas_Hipotesis_conceptos.md`.)
+
+**¿Y la normalidad?** La prueba de Shapiro-Wilk da p = 0.104 en hombres (no se rechaza la normalidad) y
+p ≈ 9.9×10⁻⁷ en mujeres (se rechaza). Aun así, la prueba t es razonable aquí porque los dos grupos son grandes
+(482 y 518) y, con muestras así, el promedio se comporta de forma aproximadamente normal (teorema del límite
+central). Como comprobación, la alternativa no paramétrica (Mann-Whitney U) da p ≈ 4.7×10⁻²³ y lleva a la
+misma decisión.
 
 **Preguntas:**
 

@@ -6,7 +6,7 @@ Este documento retoma las ideas de [`01_Estadistica_inferencial_conceptos.md`](0
 Aquí solo se explica la parte estadística, sin código de programación. Todos los ejemplos y ejercicios usan
 `StudentsPerformance.csv` (1000 estudiantes), el mismo *dataset* del portafolio; si quieres ver cómo se
 calcula todo esto con Python, esa versión está en el *notebook* del portafolio y en
-[`Taller_02_Prueba_Hipotesis.md`](Taller_03_Prueba_Hipotesis_conceptos.md).
+[`Taller_03_Prueba_Hipotesis_conceptos.md`](Semana_6_Taller_3_Prueba_Hipotesis_conceptos/Taller_03_Prueba_Hipotesis_conceptos.md).
 
 Si nunca has visto estos conceptos, empieza por el documento `01`; si ya los conoces y quieres ver cómo se
 aplican paso a paso, sigue leyendo aquí.
@@ -168,6 +168,19 @@ P(H0 | datos). Son cantidades diferentes y no se pueden intercambiar (es el mism
 7. **Contar el resultado con palabras sencillas**, conectado con la pregunta original: un número solo no le
    sirve a nadie.
 
+**Regla para elegir la prueba (paso 4).** Es la misma en todos los talleres de la semana:
+
+| Qué muestran los datos | 2 grupos | 3 o más grupos |
+|---|---|---|
+| Normalidad en todos los grupos y varianzas homogéneas | Prueba t de Student | ANOVA |
+| Normalidad en todos los grupos y varianzas distintas | Prueba t de Welch | ANOVA de Welch |
+| Falla la normalidad, pero los grupos son grandes (orientativamente, 30 o más cada uno) | Prueba t (Student o Welch, según Levene); Mann-Whitney U como verificación | ANOVA (de Welch si las varianzas difieren); Kruskal-Wallis como verificación |
+| Falla la normalidad y algún grupo es pequeño | Mann-Whitney U | Kruskal-Wallis |
+
+> Con grupos grandes, el **Teorema del Límite Central** hace que los promedios se comporten de forma casi
+> "normal". El límite de 30 es una orientación: si los datos son muy asimétricos o tienen valores extremos,
+> hacen falta más. Mann-Whitney U y Kruskal-Wallis comparan **rangos** (posiciones en el orden), no promedios.
+
 **La fórmula de Levene (paso 4, homogeneidad de varianzas):**
 
 > Zᵢⱼ = |xᵢⱼ − medianaᵢ|
@@ -185,7 +198,7 @@ Shapiro-Wilk grupo B → *p* = 0.41; Levene (varianzas) → *p* = 0.03.
 
     a) ¿Se cumple la normalidad en los dos grupos?
     b) ¿Se cumple la homogeneidad de varianzas?
-    c) ¿Qué prueba usarías en el paso 5 para comparar las medias, y por qué?
+    c) ¿Qué prueba usarías en el paso 5 si cada grupo tuviera 200 estudiantes? ¿Y si tuviera 12? ¿Por qué?
 
 <details>
 <summary>Ver solución explicada</summary>
@@ -196,10 +209,13 @@ parece normal (*p* = 0.41).
 b) No: Levene da *p* = 0.03 (< 0.05), por lo que se rechaza la homogeneidad de varianzas: los dos grupos
 tienen variación distinta.
 
-c) Con normalidad y homogeneidad fallando, lo más apropiado es la prueba de **Mann-Whitney U** (no
-paramétrica: no exige ninguno de los dos supuestos). Si por alguna razón se prefiere una prueba paramétrica,
-existe una variante de la prueba t pensada justo para cuando las varianzas no son homogéneas: la
-**prueba t de Welch**, que no supone varianzas iguales entre grupos.
+c) Depende del tamaño de los grupos (ver la regla de arriba):
+
+- **Con 200 por grupo:** **prueba t de Welch**, que compara medias y no supone varianzas iguales; la falta de
+  normalidad pesa poco por el Teorema del Límite Central. Mann-Whitney U sirve como verificación.
+- **Con 12 por grupo:** **Mann-Whitney U**, que no exige normalidad. Ojo: compara rangos, no medias, y como
+  aquí las varianzas difieren, un resultado significativo no debe leerse como "las medias (o medianas) son
+  distintas" sin más.
 
 </details>
 
@@ -262,6 +278,7 @@ ya calculados, para `writing score` según `lunch`:
 | `standard` | 645 | 70.82 |
 | `free/reduced` | 355 | 63.02 |
 
+    - Shapiro-Wilk: `standard` p ≈ 0.00046; `free/reduced` p = 0.148.
     - Levene (varianzas): p = 0.105.
     - Prueba t: t = 8.01, p = 3.19×10⁻¹⁵. 
     - Mann-Whitney U: p = 5.08×10⁻¹⁴.
@@ -273,7 +290,8 @@ ya calculados, para `writing score` según `lunch`:
 <details>
 <summary>Ver solución explicada</summary>
 
-a) Ambas pruebas dan *p*-value muchísimo menor que α = 0.05 → **se rechaza H0**.
+a) La prueba t y Mann-Whitney U dan *p*-value muchísimo menor que α = 0.05 → **se rechaza H0**. La prueba t
+es la principal aunque `standard` no pase la normalidad, porque los dos grupos son grandes.
 
 b) "Hay evidencia estadística muy fuerte de que el puntaje de escritura es distinto según el tipo de
 almuerzo: los estudiantes con almuerzo `standard` promedian cerca de 7.8 puntos más que los de
@@ -355,11 +373,12 @@ c) Si solo tuvieras la muestra pequeña, ¿sería correcto concluir "no hay dife
 a) Con la muestra pequeña **no se rechaza H0** (0.2585 ≥ 0.05); con el grupo completo **sí se rechaza H0**
 (1.08×10⁻⁸ < 0.05).
 
-b) Lo único que cambió fue el tamaño de la muestra (n = 10 por grupo vs. n = 89 y 140); la diferencia real
-entre los grupos es parecida en los dos casos, pero con pocos datos hay demasiada duda para
-notarla con confianza: al estudio pequeño le falta "poder estadístico". Es la idea de "p pequeño ≠ efecto
-grande" vista al revés: aquí un efecto real puede quedar sin detectar solo por falta de datos, no porque
-no exista. Es como tratar de saber quién es el más alto de dos salones midiendo solo a 10 niños de cada uno. (Misma idea que el Ejercicio 6 de `Taller_02_Estadistica_inferencial_conceptos.md`, con una
+b) Sobre todo, el tamaño de la muestra (n = 10 por grupo vs. n = 89 y 140). La diferencia y la dispersión
+también varían, porque 10 estudiantes son una muestra muy inestable, pero eso no basta para explicar el
+cambio: incluso con la diferencia y la dispersión del grupo completo, 10 por grupo darían *p* ≈ 0.09. El
+tamaño del efecto (*Cohen's d*) es 0.52 en la muestra pequeña y 0.80 en el grupo completo: no es un efecto
+despreciable. Al estudio pequeño le falta "poder estadístico". Es la idea de **"no significativo" ≠ "no hay
+diferencia"** (sección 6). Es como tratar de saber quién es el más alto de dos salones midiendo solo a 10 niños de cada uno. (Misma idea que el Ejercicio 6 de `Taller_02_Estadistica_inferencial_conceptos.md`, con una
 submuestra de 50 estudiantes.)
 
 c) No. "No se rechaza H0" no es lo mismo que "H0 es verdadera": solo significa que, con esos 10 estudiantes por
@@ -422,10 +441,10 @@ respuesta con el contexto, no memorizar cuál error es "siempre peor".
 | Cohen's d (tamaño del efecto) | d = (x̄₁−x̄₂) / sp |
 
 Estas son las mismas fórmulas que `scipy.stats` calcula por ti en
-[`Taller_03_Prueba_Hipotesis_conceptos.md`](Taller_03_Prueba_Hipotesis_conceptos.md) (y que ves
+[`Taller_03_Prueba_Hipotesis_conceptos.md`](Semana_6_Taller_3_Prueba_Hipotesis_conceptos/Taller_03_Prueba_Hipotesis_conceptos.md) (y que ves
 implementadas paso a paso en el *notebook* del profesor).
 
-**Material relacionado en esta carpeta:** presentación [`02_Prueba_Hipotesis.pptx`](02_Prueba_Hipotesis_conceptos_profesor.pptx),
-taller [`Taller_02_Prueba_Hipotesis.md`](Taller_03_Prueba_Hipotesis_conceptos.md) (con código en Python y su clave de
+**Material relacionado en esta carpeta:** presentación [`02_Prueba_Hipotesis_conceptos_profesor.pptx`](02_Prueba_Hipotesis_conceptos_profesor.pptx),
+taller [`Taller_03_Prueba_Hipotesis_conceptos.md`](Semana_6_Taller_3_Prueba_Hipotesis_conceptos/Taller_03_Prueba_Hipotesis_conceptos.md) (con código en Python y su clave de
 respuestas), y el documento conceptual previo
 [`01_Estadistica_inferencial_conceptos.md`](01_Estadistica_inferencial_conceptos.md).

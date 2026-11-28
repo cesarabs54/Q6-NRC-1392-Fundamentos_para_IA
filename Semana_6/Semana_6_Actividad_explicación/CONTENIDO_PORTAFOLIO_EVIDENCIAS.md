@@ -62,11 +62,18 @@ Cada uno de estos puntos debe aparecer como una sección propia, con evidencia r
 
 6. **Selección y justificación del análisis inferencial**
    - Explicar la prueba elegida en función de: tipo de variables, resultado de normalidad, resultado de homogeneidad de varianzas y tamaño de muestra.
-   - Ejemplos de decisión correcta:
-     - 2 grupos, normalidad y homogeneidad cumplidas → t de Student.
-     - 2 grupos, normalidad **no** cumplida → U de Mann-Whitney (recomendable reportar también t de Student o t de Welch como verificación de sensibilidad, y aclararlo así).
-     - Más de 2 grupos → ANOVA (con prueba post-hoc de Tukey si el ANOVA es significativo) o Kruskal-Wallis si no se cumple normalidad.
-     - Dos variables numéricas → correlación de Pearson (o Spearman si no hay normalidad).
+   - Regla para comparar grupos (la misma de [`02_Pruebas_Hipotesis_conceptos.md`](../02_Pruebas_Hipotesis_conceptos.md), sección 4):
+
+     | Qué muestran los datos | 2 grupos | 3 o más grupos |
+     |---|---|---|
+     | Normalidad en todos los grupos y varianzas homogéneas | t de Student | ANOVA |
+     | Normalidad en todos los grupos y varianzas distintas | t de Welch | ANOVA de Welch |
+     | Falla la normalidad, pero los grupos son grandes (orientativamente, 30 o más cada uno) | t (Student o Welch, según Levene); Mann-Whitney U como verificación | ANOVA (de Welch si las varianzas difieren); Kruskal-Wallis como verificación |
+     | Falla la normalidad y algún grupo es pequeño | Mann-Whitney U | Kruskal-Wallis |
+
+   - Las hipótesis deben corresponder a la prueba: la prueba t y ANOVA comparan **medias**; Mann-Whitney U y Kruskal-Wallis comparan **rangos**.
+   - Si un ANOVA resulta significativo, añadir una prueba post-hoc (por ejemplo, Tukey).
+   - Dos variables numéricas → correlación de Pearson (relación lineal) o de Spearman (relación monótona, o con valores extremos).
 
 7. **Presentación e interpretación de resultados**
    - Resultado de la prueba: estadístico y p-value.
@@ -88,8 +95,9 @@ En formato APA. Deben incluir como mínimo la fuente del *dataset* y, si se cita
 ## 3. Requisitos de forma y de entrega
 
 - **Coherencia visual y organizativa** en todo el portafolio (mismo estilo, orden lógico entre secciones).
-- **Ortografía y redacción** cuidadas: máximo 4 errores para no perder puntos en ese criterio (0 errores = puntaje máximo).
+- **Ortografía y redacción** cuidadas. Solo con 0 errores se obtiene el puntaje máximo de ese criterio (0.5); con 1 a 4 errores, 0.3; con 5 a 7, 0.2; con 8 o más, 0.1. Los errores repetidos no se cuentan.
 - El archivo a subir a la plataforma debe ser **un único PDF, exportado completo desde la herramienta digital usada** (Genially, Wix o Google Sites) — no la portada con enlaces, ni un documento aparte que solo remita al portafolio.
+- **Confirma con tu docente:** el punto 8 de las indicaciones del enunciado pide además un documento Word con los datos de portada y, en la segunda página, el enlace del portafolio; la sección *Forma de entrega* pide el PDF único.
 - Adjuntar el **enlace público del notebook** (Colab o Jupyter) con permisos de visualización habilitados para "cualquier persona con el enlace".
 - Verificar que el código del notebook sea reproducible y que **las salidas estén visibles** (todas las celdas ejecutadas, sin errores).
 - Nombrar el archivo como: `primerapellido_primernombre_nombredelaactividad` (ej. `romero_luis_portafoliodeevidencias`).
@@ -98,12 +106,14 @@ En formato APA. Deben incluir como mínimo la fuente del *dataset* y, si se cita
 
 ## 4. Rúbrica de evaluación (resumen)
 
-| Criterio | Insuficiente (1.9) | Regular (2.9) | Bueno (3.9) | Excelente (5) |
-|---|---|---|---|---|
-| **Ortografía, gramática, cohesión y coherencia** | 8+ errores, ideas inconexas, sin referencias | 5-7 errores, ambiguo, referencias sin formato APA | 1-4 errores, claro pero con imprecisiones, errores menores en APA | Sin errores, claro y fluido, referencias en APA correcto |
-| **Planteamiento del problema y coherencia inferencial** | Hipótesis mal formuladas o sin relación con el análisis | Hipótesis ambiguas, inconsistencias metodológicas | Preguntas e hipótesis adecuadas, leves imprecisiones | Pregunta clara, H0/H1 bien estructuradas, alineación total problema-supuestos-prueba-conclusiones |
-| **Aplicación del análisis estadístico e interpretación de resultados** | Prueba incorrecta o sin interpretación | Aplicación parcial o interpretación superficial | Pruebas correctas, justificación/interpretación con limitaciones menores | Descriptiva correcta, supuestos validados, prueba justificada, interpretación rigurosa del estadístico y el p-value |
-| **Integración de visualización, análisis y reflexión crítica** | Sin integración visual/analítica ni reflexión | Visualizaciones básicas, poca articulación | Visualizaciones y análisis adecuados, reflexión general | Visualizaciones e integración plena, comprensión clara de supuestos, limitaciones y proyecciones futuras |
+En cada celda, el número inicial son los puntos que aporta ese nivel en ese criterio. Entre paréntesis, en el encabezado, la nota total si todos los criterios quedan en el mismo nivel.
+
+| Criterio | No evaluable (0) | Insuficiente (1.9) | Regular (2.9) | Bueno (3.9) | Excelente (5) |
+|---|---|---|---|---|---|
+| **Ortografía, gramática, cohesión y coherencia** | **0** · Plagio total, otra actividad o no entregó | **0.1** · 8+ errores, ideas inconexas, sin referencias | **0.2** · 5-7 errores, ambiguo, referencias sin formato APA | **0.3** · 1-4 errores, claro pero con imprecisiones, errores en APA | **0.5** · Sin errores, claro y fluido, referencias en APA |
+| **Planteamiento del problema y coherencia inferencial** | **0** · Plagio total, otra actividad o no entregó | **0.6** · Hipótesis mal formuladas o sin relación con el análisis | **0.9** · Hipótesis ambiguas, inconsistencias metodológicas | **1.2** · Preguntas e hipótesis adecuadas, leves imprecisiones | **1.5** · Pregunta clara, H0/H1 bien estructuradas, alineación total problema-supuestos-prueba-conclusiones |
+| **Aplicación del análisis estadístico e interpretación de resultados** | **0** · Plagio total, otra actividad o no entregó | **0.6** · Prueba incorrecta o sin interpretación | **0.9** · Aplicación parcial o interpretación superficial | **1.2** · Pruebas correctas, justificación o interpretación con limitaciones menores | **1.5** · Descriptiva correcta, supuestos validados, prueba justificada, interpretación rigurosa del estadístico y el p-value |
+| **Integración de visualización, análisis y reflexión crítica** | **0** · Plagio total, otra actividad o no entregó | **0.6** · Sin integración visual y analítica, o sin reflexión | **0.9** · Visualizaciones básicas, poca articulación | **1.2** · Visualizaciones y análisis adecuados, reflexión general | **1.5** · Integración plena, comprensión de supuestos, limitaciones y proyecciones futuras |
 
 *(Puntajes máximos por criterio: 0.5 / 1.5 / 1.5 / 1.5 → total 5.0)*
 
@@ -131,24 +141,25 @@ Referencias en español, de editoriales colombianas y españolas, que fortalecen
 **Estadística inferencial y prueba de hipótesis**
 
 - González García, L. M., y Jiménez, J. A. (2025). *Inferencia estadística*. Editorial Universidad Nacional de Colombia. https://portaldelibros.unal.edu.co/gpd-inferencia-estadyustica-9789585057685-68a8cc712975c.html
-- Díaz, M. (2019). *Estadística inferencial aplicada* (2.ª ed.). Editorial Universidad del Norte. https://editorial.uninorte.edu.co/gpd-estadistica-inferencial-aplicada-2-edicion-9789587893526.html
+- Díaz, M. (2022). *Estadística inferencial aplicada* (2.ª ed.). Editorial Universidad del Norte. https://editorial.uninorte.edu.co/gpd-estadistica-inferencial-aplicada-2-edicion-9789587893526.html
 
 **Python para análisis de datos**
 
-- McKinney, W. (2022). *Python para análisis de datos* (3.ª ed.). Anaya Multimedia. https://anayamultimedia.es/libro/titulos-especiales/python-para-analisis-de-datos-wes-mckinney-9788441546837/
+- McKinney, W. (2023). *Python para análisis de datos* (3.ª ed.). Anaya Multimedia. https://anayamultimedia.es/libro/titulos-especiales/python-para-analisis-de-datos-wes-mckinney-9788441546837/
 - Toro López, F. J. (2022). *Ciencia de los datos con Python*. Ecoe Ediciones. https://www.ecoeediciones.com/wp-content/uploads/2022/05/Ciencia-de-los-datos-con-python-1ra-edicion-contenido.pdf
 
 **Visualización de datos**
 
-- Nussbaumer Knaflic, C. (2018). *Storytelling con datos: Visualización de datos para profesionales*. Anaya Multimedia. https://www.casadellibro.com.co/libro-storytelling-con-datos-visualizacion-de-datos-para-profesionales/9788441539303/5897321
+- Nussbaumer Knaflic, C. (2017). *Storytelling con datos: Visualización de datos para profesionales*. Anaya Multimedia. https://www.casadellibro.com.co/libro-storytelling-con-datos-visualizacion-de-datos-para-profesionales/9788441539303/5897321
 
 **Big Data / análisis con Python (complementaria)**
 
-- *Big Data: Análisis de datos con Python*. Editorial Garceta. https://www.garceta.es/catalogo/libro.php?ISBN=978-84-1622-883-6
+- García Ruiz, Y., y Sarasa Cabezuelo, A. (2017). *Big Data: Análisis de datos con Python*. Garceta. https://www.garceta.es/catalogo/libro.php?ISBN=978-84-1622-883-6
 
 ---
 
 ## 7. Fuentes
 
-- Enunciado de la actividad: `EIARV011_A6.md`
-- Anexo con los pasos sugeridos: `EIARV011_A6_Anexo.md`
+- Enunciado de la actividad: [`EIARV011_A6.md`](../Semana_6_Actividad/EIARV011_A6.md)
+- Anexo con los pasos sugeridos: [`EIARV011_A6_Anexo.md`](../Semana_6_Actividad/EIARV011_A6_Anexo.md)
+- Ejemplo desarrollado: [explicación paso a paso](EIARV011_A6_Desarrollo_actividad.md) y [notebook](EIARV011_A6_Notebook_01.ipynb)

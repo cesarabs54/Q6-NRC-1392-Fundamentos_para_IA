@@ -61,6 +61,12 @@ grupos = [subgrupo["math score"].values for _, subgrupo in niveles]
 # Paso 2: aplicar ANOVA a los 6 grupos a la vez.
 anova = stats.f_oneway(*grupos)
 print(f"ANOVA -> statistic={anova.statistic:.2f}, p-value=____")
+
+# Paso 3: revisar supuestos y verificar con la prueba no paramétrica.
+for nombre, subgrupo in niveles:
+    print(nombre, len(subgrupo), "Shapiro p=____")     # completa con stats.shapiro(...)
+print("Levene p=____")                                 # completa con stats.levene(*grupos)
+print("Kruskal-Wallis p=____")                         # completa con stats.kruskal(*grupos)
 ```
 
 **Preguntas:**
@@ -68,6 +74,8 @@ print(f"ANOVA -> statistic={anova.statistic:.2f}, p-value=____")
 a) Escribe H0 y H1 para esta comparación (con notación μ₁, μ₂, ... μ₆).
 b) Con el p-value que obtuviste, ¿se rechaza o no se rechaza H0?
 c) ¿Por qué H0 no puede escribirse simplemente como "las medias son diferentes"?
+d) Según la regla de la sección 4 del documento `02`, ¿es ANOVA una buena elección aquí? ¿Kruskal-Wallis
+lleva a la misma decisión?
 
 ---
 
@@ -78,10 +86,9 @@ regla de decisión automáticamente.
 
 ```python
 def decidir(p_value, alpha=0.05):
-    if p_value < alpha:
-        return "se rechaza H0"
-    else:
-        return "no se rechaza H0"
+    """Devuelve "se rechaza H0" o "no se rechaza H0"."""
+    # TODO: compara p_value con alpha y devuelve el texto que corresponda
+    pass
 
 p_ejemplo = 0.023
 print(f"Con p-value = {p_ejemplo}: ____")   # completa: llama a decidir(p_ejemplo)
@@ -126,10 +133,12 @@ print(f"Shapiro hombres p=____, Shapiro mujeres p=____, Levene p=____")
 
 **Preguntas:**
 
-a) En el caso hipotético (Parte 1), ¿qué prueba usarías para comparar las medias?
+a) En el caso hipotético (Parte 1), ¿qué prueba usarías para comparar los grupos si cada uno tuviera 200
+estudiantes? ¿Y si tuviera 12?
 b) En los datos reales (Parte 2), ¿se cumple la normalidad en los dos grupos? ¿Y la homogeneidad de
 varianzas?
-c) ¿La conclusión de la Parte 2 coincide con la del caso hipotético? ¿Por qué sí o por qué no?
+c) ¿Los supuestos de la Parte 2 coinciden con los del caso hipotético? Según la regla de la sección 4 del
+documento `02`, ¿qué prueba usarías con estos datos reales?
 
 ---
 
@@ -149,6 +158,7 @@ levene_lunch = stats.levene(standard, reducido)                              # s
 t_lunch = stats.ttest_ind(standard, reducido)                                # prueba t (paramétrica)
 u_lunch = stats.mannwhitneyu(standard, reducido, alternative="two-sided")    # Mann-Whitney U (no paramétrica)
 
+print(f"Shapiro 'standard' p=____, Shapiro 'free/reduced' p=____")   # completa con stats.shapiro(...)
 print(f"Levene -> p-value=____")
 print(f"t de Student -> t=____, p-value=____")
 print(f"Mann-Whitney U -> p-value=____")
@@ -156,8 +166,11 @@ print(f"Mann-Whitney U -> p-value=____")
 print(f"Decisión: {decidir(t_lunch.pvalue)}")   # reutiliza la función del Ejercicio 3
 ```
 
-**Pregunta:** con estos resultados, redacta la interpretación (paso 7) en una frase conectada con la
-pregunta "¿el tipo de almuerzo se relaciona con el puntaje de escritura?".
+**Preguntas:**
+
+a) Según la regla de la sección 4 del documento `02`, ¿por qué se usa la prueba t como principal aquí?
+b) Con estos resultados, redacta la interpretación (paso 7) en una frase conectada con la pregunta "¿el tipo
+de almuerzo se relaciona con el puntaje de escritura?".
 
 ---
 
@@ -169,8 +182,8 @@ una interpretación incorrecta con una correcta.
 ```python
 none = df.loc[df["test preparation course"] == "none", "math score"]
 completado = df.loc[df["test preparation course"] == "completed", "math score"]
-# Mann-Whitney U otra vez: no exige normalidad, buena opción cuando no estamos
-# seguros de que se cumplan los supuestos (como en el Ejercicio 4).
+# Aquí usamos Mann-Whitney U (no exige normalidad). Con grupos tan grandes, la prueba t
+# sería la principal y llegaría a la misma decisión.
 p_curso = stats.mannwhitneyu(none, completado, alternative="two-sided").pvalue
 
 interpretacion_incorrecta = (
@@ -196,8 +209,8 @@ print(interpretacion_correcta)
 
 *(Corresponde al Ejercicio 7 de `02_...md`.)* Vas a comparar los mismos dos grupos de `race/ethnicity`
 (`group A` y `group E`) en `math score`, dos veces: primero con una muestra pequeña (10 estudiantes por
-grupo) y luego con el grupo completo, para ver cómo el tamaño de muestra afecta el p-value aunque la
-diferencia real entre los grupos casi no cambie.
+grupo) y luego con el grupo completo, para ver cómo el tamaño de muestra afecta el p-value y compararlo con el
+tamaño del efecto (*Cohen's d*).
 
 ```python
 grupo_a = df.loc[df["race/ethnicity"] == "group A", "math score"]
@@ -218,16 +231,25 @@ print(f"Grupo completo -> n={len(grupo_a)}/{len(grupo_e)}, diferencia={grupo_e.m
 
 print(f"Decisión (muestra chica): {decidir(t_chica.pvalue)}")
 print(f"Decisión (grupo completo): {decidir(t_completo.pvalue)}")
+
+# Tamaño del efecto: d = (media2 - media1) / sp
+def cohen_d(g1, g2):
+    # TODO: calcula la desviación combinada sp y devuelve d
+    pass
+
+print("Cohen's d -> muestra chica=____, grupo completo=____")
 ```
 
 **Preguntas:**
 
 a) ¿En cuál de los dos casos se rechaza H0 (con α = 0.05)?
-b) La diferencia observada es parecida en ambos casos (revisa los dos valores de `diferencia` que imprimiste).
-¿Qué cambió entre un caso y otro para que la decisión sobre H0 sea distinta? (Pista: es la misma idea que
+b) Compara los dos valores de `diferencia`: ambos favorecen a `group E`. ¿Qué explica sobre todo que la
+decisión sobre H0 sea distinta? (Pista: es la misma idea que
 trabajaste en el Ejercicio 6 de `Taller_02_Estadistica_inferencial_conceptos.md`, con una submuestra de 50
 estudiantes.)
 c) Si solo tuvieras la muestra chica, ¿sería correcto concluir "no hay diferencia entre los grupos"? ¿Por qué?
+d) Compara Cohen's d en los dos casos. Que la muestra chica no sea significativa, ¿quiere decir que su efecto
+es nulo? Explica.
 
 ---
 
@@ -239,18 +261,23 @@ entienden mejor con un ejemplo de alto riesgo (decidir sobre un tratamiento) que
 vas a representarlo en código para practicar cómo se modela una decisión con incertidumbre.
 
 ```python
-situacion_real = "el tratamiento SÍ reduce la presión"       # lo que en verdad pasa (desconocido en la vida real)
-decision_estudio = "el tratamiento SÍ reduce la presión"     # lo que concluye el estudio
+SI = "el tratamiento SÍ reduce la presión"
+NO = "no hay diferencia"
 
-if decision_estudio == situacion_real:
+situacion_real = SI       # lo que en verdad pasa (desconocido en la vida real): SI o NO
+decision_estudio = SI     # lo que concluye el estudio: SI o NO
+
+if situacion_real not in (SI, NO) or decision_estudio not in (SI, NO):
+    print("Valor no válido: usa SI o NO")
+elif decision_estudio == situacion_real:
     print("Decisión correcta")
-elif decision_estudio == "el tratamiento SÍ reduce la presión" and situacion_real == "no hay diferencia":
+elif decision_estudio == SI:
     print("Error tipo I: se adopta un tratamiento que no funciona")
 else:
     print("Error tipo II: se descarta un tratamiento que sí funciona")
 ```
 
-**Pregunta:** cambia manualmente los valores de `situacion_real` y `decision_estudio` para representar un
-error tipo I, y luego un error tipo II. ¿Cuál de los dos te parece más grave en este caso médico? Justifica.
+**Pregunta:** cambia los valores de `situacion_real` y `decision_estudio` (usa `SI` o `NO`) para representar
+un error tipo I, y luego un error tipo II. ¿Cuál de los dos te parece más grave en este caso médico? Justifica.
 
 ---

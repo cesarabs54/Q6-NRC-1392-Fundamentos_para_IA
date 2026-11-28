@@ -285,6 +285,10 @@ Según lo que encontremos al "probar el agua":
 - Si los datos se comportan "normal" → usamos herramientas **paramétricas** (como la prueba t o ANOVA).
 - Si los datos NO se comportan "normal" → usamos herramientas **no paramétricas** (como Mann-Whitney U o Kruskal-Wallis), que funcionan igual de bien sin necesitar esa forma de campana.
 
+Hay una excepción importante: con grupos grandes, las herramientas paramétricas siguen funcionando bien
+aunque los datos no sean del todo "normales". La regla completa está en
+[`02_Pruebas_Hipotesis_conceptos.md`](02_Pruebas_Hipotesis_conceptos.md), sección 4.
+
 No te preocupes por memorizar estos nombres: lo importante es la idea — hay una herramienta para cuando los datos se comportan "normal" y otra para cuando no, y las dos te ayudan a responder la misma pregunta.
 
 **Las fórmulas de las dos herramientas paramétricas:**
