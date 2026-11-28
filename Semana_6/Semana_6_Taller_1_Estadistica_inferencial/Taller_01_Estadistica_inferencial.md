@@ -159,8 +159,7 @@ este modelo?
 
 ## Material relacionado
 
-Conceptos base (Semana 6): [`01_Estadistica_inferencial_conceptos.md`](01_Estadistica_inferencial_conceptos.md)
-y [`02_Pruebas_Hipotesis_conceptos.md`](02_Pruebas_Hipotesis_conceptos.md). Clave de respuestas de este
-taller: [`Taller_01_Estadistica_inferencial_profesor.md`](Taller_01_Estadistica_inferencial_profesor.md).
+Conceptos base (Semana 6): [`01_Estadistica_inferencial_conceptos.md`](../01_Estadistica_inferencial_conceptos.md)
+y [`02_Pruebas_Hipotesis_conceptos.md`](../02_Pruebas_Hipotesis_conceptos.md).
 Para la Semana 7 (regresión lineal), estos 6 ejercicios cubren exactamente el vocabulario que necesitarás:
 correlación, pendiente, intercepto, R² y extrapolación.
